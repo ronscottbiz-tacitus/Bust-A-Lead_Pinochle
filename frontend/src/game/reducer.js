@@ -239,7 +239,7 @@ function computeSettlement(s) {
   if (s.result === 'busted') {
     const off = s.busted.seat;
     const others = seats.filter((x) => x !== off);
-    label = 'BUSTED A LEAD — Hard Set';
+    label = 'Infraction — Hard Set';
     for (const o of others) {
       const amt = 2 * mult * stakes;
       bank[off] -= amt;
@@ -533,7 +533,7 @@ export function reducer(state, action) {
         if (seat === 'P') {
           // Player renege: the yard inspects (~95% catch).
           if (Math.random() < 0.95)
-            return bust(s, seat, `BUS' A LEAD VIOLATION (RENEGE) — ${why}`);
+            return bust(s, seat, `RENEGE (HARD SET) — ${why}`);
           s.renegeSlipped = (s.renegeSlipped || 0) + 1;
         } else {
           // AI renege in Convict: the illegal card stands unless the human Calls Renege.

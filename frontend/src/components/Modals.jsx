@@ -16,7 +16,7 @@ function renegeTaunt(busted) {
   const me = SEAT_LABEL.P;
   if (reason.includes('FALSE ACCUSATION')) return `${opp}: Ain't nobody renege, ${me} — sit yo' paranoid self down.`;
   if (reason.includes('RENEGE CONFIRMED')) return `${SEAT_LABEL[busted.seat]}: Man… ${me} got eyes in the back of his head.`;
-  if (reason.includes('RENEGE') || reason.includes('VIOLATION')) return `${opp}: Caught you slippin', ${me}! That's a bus' a lead.`;
+  if (reason.includes('RENEGE') || reason.includes('VIOLATION')) return `${opp}: Caught you slippin', ${me}! That's a hard set.`;
   return null;
 }
 const GTA_PANEL = 'bg-zinc-950/95 border-2 border-amber-500/50 rounded-2xl shadow-2xl backdrop-blur-md';
@@ -451,9 +451,11 @@ export function SettlementModal({ state, act, onReplay, canReplay }) {
                   ? 'FALSE ACCUSATION'
                   : String(r.busted.reason).includes('RENEGE CONFIRMED')
                   ? 'RENEGE CONFIRMED'
-                  : String(r.busted.reason).includes('RENEGE')
-                  ? "BUS' A LEAD VIOLATION"
-                  : 'BUSTED A LEAD'}
+                  : /renege/i.test(String(r.busted.reason))
+                  ? 'RENEGE — HARD SET'
+                  : /aces/i.test(String(r.busted.reason))
+                  ? 'UNDECLARED ACES — HARD SET'
+                  : 'INFRACTION — HARD SET'}
               </div>
               <div className="text-xs text-red-200/80 mt-1">
                 {SEAT_LABEL[r.busted.seat]}: {r.busted.reason}
