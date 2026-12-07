@@ -604,14 +604,14 @@ const RULES = [
   'Bidding opens left of the dealer in $5 steps. If both opponents pass, the bid drops on the dealer at base.',
   'The winning bidder must expose a Marriage (K+Q) to name trump before touching the kitty. No marriage = Soft Set.',
   'Bidder takes the 5-card kitty (30 cards) then buries exactly 5 before card 1.',
-  'Defenders score no meld but MUST declare Aces Around before their first card or Bust a Lead.',
+  'Defenders score no meld but MUST declare Aces Around before bussin a lead (playing their first card), or it\'s a Hard Set.',
   'Follow suit and head the book if able; if void, trump and overtrump if able; else you may only slough off-suit.',
   'Counters: every Ace, 10 and King captured = 1 book (48 total). Winner of book 25 gets +2 (50 max).',
   'Books to Save = Max(20, Bid − Meld) — 31 floor if Going Double. Fewer books = Hard Set.',
-  'Busting a lead (out of turn / renege / undeclared aces) = immediate Hard Set on the offender.',
+  'Bussin a lead = playing a card. Nothing is official until somebody busses a lead. Any infraction (renege, undeclared aces, bidder bussin a lead without burying 5) = immediate Hard Set on the offender.',
   'Settlement (scaled by table stakes): Made +1/defender · Soft Set −1/defender · Hard Set −2/defender.',
   'Multipliers compound: Going Double ×2 · Lay-Down Challenged ×2 · Spades Trump ×2 (Double + Lay-Down in Spades = ×8).',
-  'Throw It In: the bidder may surrender a hand mid-play from the top bar — it settles as a full Hard Set (−2 per defender × multipliers).',
+  'Throw It In: the bidder may surrender a hand mid-play from the top bar — it settles as a full Hard Set (−2 per defender × multipliers). Conceding before bussin a lead is a Soft Set.',
 ];
 
 export function StatsModal({ stats, onClose, onReset }) {

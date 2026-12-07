@@ -162,7 +162,7 @@ export function ActionBar({ state, act }) {
   if (s.phase === 'play' && s.humanAcesPending) {
     const a = acesAround(s.hands.P);
     return (
-      <Wrap pos="banner" hint="You hold Aces Around — DECLARE before playing card 1 or Bust a Lead!">
+      <Wrap pos="banner" hint="You hold Aces Around — DECLARE before you bus' a lead, or it's a Hard Set!">
         <Btn testid="declare-aces-btn" tone="gold" onClick={() => act({ type: 'DECLARE_ACES', seat: 'P' })}>
           <Sparkles size={16} /> Declare {a?.type === 'double' ? '1000 Aces' : 'Aces Around'}
         </Btn>
