@@ -683,6 +683,15 @@ export function RulebookModal({ onClose, onOpenDedication }) {
           <X size={16} />
         </button>
         <div className="font-display font-black text-xl text-amber-400 uppercase tracking-wide mb-3">Rulebook &amp; Meld Reference</div>
+        <a
+          data-testid="full-rules-link"
+          href="/rules"
+          target="_blank"
+          rel="noopener"
+          className="inline-block -mt-1 mb-3 text-xs font-semibold text-amber-300 underline underline-offset-2 hover:text-amber-200"
+        >
+          Full rules &amp; how to play →
+        </a>
         <div className="flex gap-2 mb-4 flex-wrap">
           {[
             ['rules', 'Rules'],

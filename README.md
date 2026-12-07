@@ -1,54 +1,35 @@
 # Bus' A Lead: Cutthroat Pinochle
 
-Live at pinochle.get2.one
+Live at **[pinochle.get2.one](https://pinochle.get2.one)** · Rules at **[pinochle.get2.one/rules](https://pinochle.get2.one/rules)**
 
-An interactive web adaptation of California prison-style cutthroat pinochle ("Behind the Wall" rules), built around character-driven AI opponents and a custom cutscene engine rather than a plain card-game UI.
+A web version of California prison-style cutthroat pinochle ("Behind the Wall" rules): 3 players, an 80-card deck, a 5-card kitty, and money on every hand. You play as G2 against two AI opponents, with character-driven cutscenes instead of a plain card-game UI.
 
-Currently an active entry in Emergent's Builder Fest contest (partnered with Kevin O'Leary). This link is offered as a no-signup-required way to play, separate from the contest's own voting flow.
+## What makes it more than a card game
+- **Pick Your Hustler**: a 5-character roster (G2, DooLow, PapaCap, Scrap, BabyBoy) in GTA San Andreas-style art, with an Opponent Picker to choose both AI rivals.
+- **Yard Reels**: a custom cutscene engine with character-specific clips, cooldown and priority throttling, and a "Play All" gallery.
+- **Reactive AI**: three difficulty levels (New Booty, Inmate, Convict). Convict mode drops legal-move hints, lets you renege, and lets the table catch you.
 
-What makes this more than a card game
-"Pick Your Hustler" — a 5-character roster (G2, DooLow, PapaCap, Scrap, BabyBoy), each a real face reimagined in GTA San Andreas-style art, with an Opponent Picker letting the player hand-pick both AI rivals instead of getting random ones.
-Yard Reels — a custom cutscene engine with character-specific animations, a cooldown/priority throttling system (so signature moments don't spam), and a "Play All" slideshow view for browsing them outside of a live hand.
-Reactive character AI — opponents aren't static; behavior and cutscene triggers respond to what's actually happening in the hand.
-Stack
-FastAPI (Python) — backend, binds 0.0.0.0:8001, all routes under an /api prefix
-MongoDB (via motor, async driver) — game/session data
-React (Create React App via craco) — frontend
-Emergent — current build/iteration environment and hosting; this repo is a GitHub mirror of what Emergent deploys
-Run locally
+## Stack and hosting
+- **Frontend only**: React (Create React App via craco) + Tailwind. Game state saves in the browser (localStorage). No backend or database is used.
+- **Hosting**: Vercel, project `bust-a-lead-pinochle` on the Get2 team. Pushes to `main` deploy to production; other branches get preview links.
+- **Moved off Emergent** on Nov 23, 2026. This repo is now the source of truth, so edit it directly.
+- `backend/` is left over from the Emergent build and isn't deployed.
 
-This is two services running side by side — backend and frontend each need their own terminal.
+## Static pages (for search)
+The game renders in the browser, so pages meant for Google and AI search are plain HTML in `frontend/public/`:
+- `public/rules/index.html` → `/rules`
+- `public/sitemap.xml` and `public/robots.txt`. Add every new static page to the sitemap.
 
-Backend:
-
-bash
-cd backend
-pip install -r requirements.txt
-
-Create backend/.env with:
-
-MONGO_URL="<your MongoDB connection string>"
-DB_NAME="<your database name>"
-
-Then run:
-
-bash
-uvicorn server:app --host 0.0.0.0 --port 8001 --reload
-
-Frontend:
-
-bash
+## Run locally
+```bash
 cd frontend
-npm install
+yarn install
+yarn start      # dev server
+yarn build      # production build
+yarn test       # engine tests (Jest)
+```
 
-Create frontend/.env with:
-
-REACT_APP_BACKEND_URL="http://localhost:8001"
-
-Then run:
-
-bash
-npm start
-Repo note
-
-Active development currently happens through Emergent's chat-based build environment, which pushes here as a GitHub mirror. Code changes made directly against this repo won't be reflected on Emergent until pulled back in there.are your Instructions
+## Project notes
+- Game engine: `frontend/src/game/` (pure functions + reducer state machine)
+- Rulebook and meld values shown in-game: `frontend/src/components/Modals.jsx` (`RULES`, `MELD_REF`). Keep `/rules` in sync when these change.
+- History of features and fixes: `memory/PRD.md`

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cutthroat Pinochle Rules (3 Players, Prison Style) | Bus' A Lead</title>
+<meta name="description" content="Full rules for 3-handed cutthroat pinochle as it's played behind the wall in California: the 80-card deck, bidding, the kitty, meld, books, and how a hand gets set." />
+<link rel="canonical" href="https://pinochle.get2.one/rules" />
+<meta name="theme-color" content="#04080b" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Cutthroat Pinochle Rules: How to Play California Prison-Style" />
+<meta property="og:description" content="The 80-card, 3-player rule set from behind the wall, plus a free place to practice it." />
+<meta property="og:url" content="https://pinochle.get2.one/rules" />
+<meta property="og:image" content="https://pinochle.get2.one/assets/splash_busalead.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Cutthroat Pinochle Rules: How to Play California Prison-Style","author":{"@type":"Person","name":"Ron Scott"},"publisher":{"@type":"Organization","name":"Get2","url":"https://get2.one"},"mainEntityOfPage":"https://pinochle.get2.one/rules","image":"https://pinochle.get2.one/assets/splash_busalead.png"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is cutthroat pinochle the same as 3-handed pinochle?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cutthroat means three players with no partners. Each hand, the two players who didn't win the bid play together against the bidder."}},
+{"@type":"Question","name":"How many counters are in an 80-card pinochle deck?","acceptedAnswer":{"@type":"Answer","text":"48 (every Ace, 10 and King), plus 2 for the last book, so 50 in a hand."}},
+{"@type":"Question","name":"What's the difference between a soft set and a hard set?","acceptedAnswer":{"@type":"Answer","text":"A soft set means the bidder couldn't name trump because they had no marriage. It costs 1 unit per defender. A hard set means they didn't make enough books, or they busted a lead. It costs 2 units per defender."}},
+{"@type":"Question","name":"Why does the 10 beat the King in pinochle?","acceptedAnswer":{"@type":"Answer","text":"That's standard in every version of pinochle: Ace, 10, King, Queen, Jack."}}
+]}
+</script>
+<style>
+:root{--felt-0:#04080b;--felt-1:#081118;--felt-2:#0f1e29;--gold:#ffc700;--cyan:#00f0ff;--text:#e2e8f0;--muted:#94a3b8;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--felt-0);background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:4px 4px;color:var(--text);font:17px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:rgba(4,8,11,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header.top img{height:32px;width:auto;display:block}
+.btn{display:inline-block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#000;background:var(--gold);padding:10px 16px;border-radius:10px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+h1,h2{font-family:'Unbounded',sans-serif;line-height:1.15;color:#fff}
+h1{font-size:clamp(30px,6vw,46px);font-weight:900;margin:0 0 18px}
+h1 span{color:var(--gold)}
+h2{font-size:22px;font-weight:700;margin:48px 0 12px;color:var(--gold)}
+p{margin:0 0 14px}
+blockquote{margin:26px 0;padding:18px 20px;background:var(--felt-2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
+blockquote p{margin:0 0 8px;font-size:18px}
+blockquote cite{font-style:normal;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.n{font-family:'JetBrains Mono',monospace;color:var(--gold);text-align:right;white-space:nowrap}
+.ref td:first-child{color:var(--muted);width:34%}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:0 0 8px}
+.cta{margin:56px 0 0;padding:28px 24px;border:1px solid rgba(255,199,0,.35);border-radius:16px;background:linear-gradient(180deg,var(--felt-2),var(--felt-1))}
+.cta h2{margin-top:0}
+.faq h3{font-size:17px;margin:22px 0 6px;color:#fff}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="https://get2.one" aria-label="Get2 home"><img src="/assets/get2-logo_bal_blk.png" alt="Get2" /></a>
+  <a class="btn" href="/">Play free</a>
+</header>
+<main>
+<p class="kicker">Bus' A Lead · Rules</p>
+<h1>Cutthroat Pinochle Rules <span>(California Prison Style)</span></h1>
+
+<p>Cutthroat pinochle is pinochle with three players and no partners. Every hand, one player wins the bid and the other two team up to set them. This page covers the version played in California prisons, sometimes called "behind the wall" rules: an 80-card deck, a 5-card kitty, and money on every hand.</p>
+<p>These are also the rules behind <a href="/">Bus' A Lead</a>, a free web version you can play against two AI opponents.</p>
+
+<blockquote>
+  <p>I learned prison-rules pinochle in the early '90s on C-Facility at New Folsom, a Level IV, 180-design yard. Bus' A Lead, the three-player cutthroat version on this page, came later, out of the yards at the state prison in Lancaster (California State Prison, Los Angeles County).</p>
+  <cite>— Ron Scott, creator of Bus' A Lead</cite>
+</blockquote>
+
+<h2>Quick reference</h2>
+<table class="ref">
+<tr><td>Players</td><td>3, every player for themselves</td></tr>
+<tr><td>Deck</td><td>80 cards (two pinochle decks, 9s removed)</td></tr>
+<tr><td>Deal</td><td>25 cards each, 5 to the kitty</td></tr>
+<tr><td>Card rank</td><td>Ace, 10, King, Queen, Jack</td></tr>
+<tr><td>Counters</td><td>Every Ace, 10 and King captured = 1 book (48 in the deck), +2 for the last book</td></tr>
+<tr><td>Books to save</td><td>Bid minus meld, never fewer than 20 (at least 31 if you went double)</td></tr>
+</table>
+
+<h2>The deck</h2>
+<p>Take two pinochle decks and pull the 9s. That leaves 80 cards: four copies each of the Ace, 10, King, Queen and Jack in every suit.</p>
+<p>Cards rank from high to low: <strong>Ace, 10, King, Queen, Jack.</strong> The 10 beats the King, which trips up almost everyone the first time.</p>
+
+<h2>The deal</h2>
+<p>Each player gets 25 cards. The last 5 go face down in the middle as <strong>the kitty</strong>. The deal moves around the table each hand.</p>
+
+<h2>Bidding</h2>
+<p>Bidding starts with the player to the dealer's left and goes around the table. On your turn you raise the bid by 5 or pass. The table sets the minimum bid before play starts, usually 60 or 65.</p>
+<p>If both of the other players pass, the dealer is stuck with the bid at the minimum. That's called the bid <strong>dropping on the dealer</strong>.</p>
+
+<h2>Naming trump and taking the kitty</h2>
+<p>Whoever wins the bid has to show a <strong>marriage</strong> (a King and Queen of the same suit) to name that suit as trump. You do this <em>before</em> you touch the kitty. No marriage means you can't name trump, and the hand is a <strong>soft set</strong> (see below).</p>
+<p>After naming trump, the bidder picks up the kitty, giving them 30 cards, then <strong>buries 5</strong> face down before the first card is played.</p>
+
+<h2>Meld</h2>
+<p>Only the bidder scores meld. Defenders don't, but a defender holding <strong>Aces Around</strong> (an Ace in every suit) must declare it before playing their first card. Forget, and you've busted a lead.</p>
+<table>
+<tr><th>Meld</th><th style="text-align:right">Value</th></tr>
+<tr><td>Off-suit marriage (K+Q)</td><td class="n">2</td></tr>
+<tr><td>Royal marriage (K+Q of trump)</td><td class="n">4</td></tr>
+<tr><td>Roundhouse (a marriage in all 4 suits, includes Kings and Queens around)</td><td class="n">24</td></tr>
+<tr><td>Trump run (A, 10, K, Q, J of trump)</td><td class="n">15</td></tr>
+<tr><td>Double trump run</td><td class="n">150</td></tr>
+<tr><td>Pinochle (Q♠ + J♦)</td><td class="n">4</td></tr>
+<tr><td>Double pinochle</td><td class="n">30</td></tr>
+<tr><td>Triple pinochle ("90 nuts")</td><td class="n">90</td></tr>
+<tr><td>Quadruple pinochle</td><td class="n">300</td></tr>
+<tr><td>Aces around</td><td class="n">10</td></tr>
+<tr><td>Double aces ("1000 aces")</td><td class="n">100</td></tr>
+<tr><td>Triple / quadruple aces</td><td class="n">150 / 200</td></tr>
+<tr><td>Kings around</td><td class="n">8</td></tr>
+<tr><td>Double kings</td><td class="n">80</td></tr>
+<tr><td>Triple / quadruple kings</td><td class="n">120 / 160</td></tr>
+<tr><td>Queens around</td><td class="n">6</td></tr>
+<tr><td>Double queens</td><td class="n">60</td></tr>
+<tr><td>Triple / quadruple queens</td><td class="n">90 / 120</td></tr>
+<tr><td>Jacks around</td><td class="n">4</td></tr>
+<tr><td>Double jacks</td><td class="n">40</td></tr>
+<tr><td>Triple / quadruple jacks</td><td class="n">60 / 80</td></tr>
+</table>
+
+<h2>Playing the hand</h2>
+<p>Each trick is called a <strong>book</strong>, and a hand is 25 books. On every book:</p>
+<ol>
+<li><strong>Follow suit and beat the card led</strong> if you can. This is called heading the book.</li>
+<li>If you can't follow suit, you <strong>must trump</strong>, and overtrump if someone already did.</li>
+<li>Only if you can't do either can you throw off a card from another suit.</li>
+</ol>
+<p><strong>Counting books:</strong> every Ace, 10 and King you capture is worth 1. There are 48 in the deck, and whoever wins the last book gets 2 more, for 50 total.</p>
+
+<h2>Making the bid, or getting set</h2>
+<p>The bidder needs <strong>bid minus meld</strong> in counters to save, but never fewer than 20 (at least 31 if they went double).</p>
+<ul>
+<li><strong>Made:</strong> the bidder collects 1 unit from each defender.</li>
+<li><strong>Soft set:</strong> the bidder couldn't name trump. They pay 1 unit to each defender.</li>
+<li><strong>Hard set:</strong> the bidder came up short on books. They pay 2 units to each defender.</li>
+</ul>
+<p>Stakes are called as a pair: the first number is what a made hand or a soft set pays, and the second is a hard set. Most tables played 25¢/50¢ or $1/$2 ("dolla/2 dolla"), and every once in a while the high rollers went $4/$8. Behind the wall, debts usually got settled in canteen items rather than cash.</p>
+
+<h2>Busting a lead</h2>
+<p><strong>Busting a lead</strong> means breaking the rules mid-hand: playing out of turn, reneging (not following suit when you could), or not declaring your aces. Whoever does it takes an immediate <strong>hard set</strong> and pays both other players, even if they were a defender.</p>
+
+<h2>Raising the stakes</h2>
+<p>These multipliers stack on top of each other:</p>
+<ul>
+<li><strong>Going double ×2.</strong> The bidder can call double at any point during the bidding. The catch: they have to bring back at least 31 books, no matter how much meld they have. Only call it with a very strong hand, or one you believe is.</li>
+<li><strong>Lay-down, challenged ×2.</strong> Lay-downs speed up the game and add a little strategy. If the bidder thinks their hand can't be stopped, they bury their 5 kitty cards, then lay the whole hand face up. The defenders can now see every card, and the bidder can't change any of them. If either defender thinks they can set it, they challenge: the hand is played out and paid double, whoever wins. If nobody challenges, the bidder gets paid and the next hand is dealt.</li>
+<li><strong>Spades as trump ×2.</strong></li>
+</ul>
+<p>Going double and a challenged lay-down in spades comes to ×8.</p>
+<p><strong>Throwing it in:</strong> the bidder can give up a hand partway through. It settles as a full hard set.</p>
+
+<section class="cta">
+<h2>Practice for free</h2>
+<p>Bus' A Lead deals you in against DooLow and PapaCap using these exact rules. It's free with no signup, and there are three levels:</p>
+<ul>
+<li><strong>New Booty</strong>, for learning</li>
+<li><strong>Inmate</strong>, with full strategy</li>
+<li><strong>Convict</strong>, with no legal-move hints. You can renege, but the table will probably catch you.</li>
+</ul>
+<a class="btn" href="/">Play Bus' A Lead</a>
+</section>
+
+<section class="faq">
+<h2>FAQ</h2>
+<h3>Is cutthroat pinochle the same as 3-handed pinochle?</h3>
+<p>Yes. "Cutthroat" means three players with no partners. Each hand, the two players who didn't win the bid play together against the bidder.</p>
+<h3>How many counters are in an 80-card deck?</h3>
+<p>48 (every Ace, 10 and King), plus 2 for the last book, so 50 in a hand.</p>
+<h3>What's the difference between a soft set and a hard set?</h3>
+<p>A soft set means the bidder couldn't name trump because they had no marriage. It costs 1 unit per defender. A hard set means they didn't make enough books, or they busted a lead. It costs 2 units per defender.</p>
+<h3>Why does the 10 beat the King?</h3>
+<p>That's standard in every version of pinochle: Ace, 10, King, Queen, Jack.</p>
+</section>
+</main>
+<footer>Bus' A Lead is a <a href="https://get2.one">Get2</a> game by Ron Scott.</footer>
+</body>
+</html>
