@@ -58,16 +58,16 @@ export const CHARACTERS = {
 // Characters the human can pick as their own seat.
 export const PLAYER_PICKS = ['g2', 'babyboy', 'scrap'];
 
-// Default seat assignment: human = G2, opponents = DooLow (left/W) + PapaCap (right/E).
-export const DEFAULT_SEAT_CHARS = { W: 'doolow', E: 'papacap', P: 'g2' };
+// Default seat assignment, the three on the title art: G2 (human), Scrap (left/W), Baby Boy (right/E).
+export const DEFAULT_SEAT_CHARS = { W: 'scrap', E: 'babyboy', P: 'g2' };
 
 export const getChar = (id) => CHARACTERS[id] || CHARACTERS.g2;
 
-// Build the full seat roster from the human's pick. At least one AI opponent is always
-// a hustler (Scrap / G2 / Baby Boy — one of the two the human didn't pick); the other is
-// an OG (DooLow or PapaCap). Deterministic per pick so seats never reshuffle mid-render.
+// Build the full seat roster from the human's pick. G2 faces the other two from the title
+// art; the other picks face one hustler and one OG (DooLow or PapaCap). Deterministic per
+// pick so seats never reshuffle mid-render.
 const OPPONENTS = {
-  g2: { W: 'scrap', E: 'doolow' },
+  g2: { W: 'scrap', E: 'babyboy' },
   babyboy: { W: 'scrap', E: 'papacap' },
   scrap: { W: 'babyboy', E: 'doolow' },
 };

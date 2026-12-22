@@ -3,13 +3,15 @@
 // cooldown + per-character 2-round lockout) and non-repeating within a single match.
 // Also owns the anti-repeat "shuffle-bag" pools used by settlement / match-over clips.
 //
-// IMPORTANT: only the AI opponents (PapaCap, Doolow) participate in the ambient rotation.
+// IMPORTANT: only seated AI opponents (PapaCap, Doolow, Baby Boy, Scrap) participate in the ambient rotation.
 // G2's cutscenes are EARNED — g2_teeth / g2_3bang fire ONLY on their specific trick
 // achievements. They are NEVER selectable by requestFlair.
 
 export const CHAR_POOLS = {
   PapaCap: ['papacap_scene_1', 'papacap_scene_2', 'papacap_scene_3', 'papacap_scene_4', 'papacap_taunt_1', 'papacap_taunt_2'],
   Doolow: ['doolow_scene_takeover', 'doolow_scene_cut', 'doolow_scene_renege', 'doolow_taunt_1', 'doolow_taunt_2'],
+  BabyBoy: ['babyboy_taunt'],
+  Scrap: ['scrap_slam'],
 };
 
 // Shuffle-bag rotation pools (asset basenames) for logical settlement keys.
@@ -24,7 +26,7 @@ export const ROTATION_POOLS = {
 // G2 clips — logged + tracked for anti-repeat, but excluded from the ambient rotation.
 const G2_CLIPS = ['g2_3bang', 'g2_teeth'];
 
-const CHARS = Object.keys(CHAR_POOLS); // ambient rotation participants (PapaCap + Doolow)
+const CHARS = Object.keys(CHAR_POOLS); // ambient rotation participants
 const AMBIENT_CLIPS = CHARS.flatMap((c) => CHAR_POOLS[c]);
 
 export const charOfClip = (clip) => {
@@ -48,14 +50,14 @@ const shuffle = (arr) => {
 
 export function createCutsceneManager() {
   let lastTrick = -Infinity; // global trick index of the last ambient cutscene
-  let charUnlock = { PapaCap: 0, Doolow: 0 }; // hand index each character is free again
+  let charUnlock = {}; // hand index each character is free again
   let played = new Set(); // clips already played this match (anti-repeat)
   let bags = {}; // pool -> remaining shuffled clips
   let lastDrawn = {}; // pool -> last clip drawn (never repeated back-to-back)
 
   const reset = () => {
     lastTrick = -Infinity;
-    charUnlock = { PapaCap: 0, Doolow: 0 };
+    charUnlock = {};
     played = new Set();
     bags = {};
     lastDrawn = {};
@@ -102,7 +104,7 @@ export function createCutsceneManager() {
     const eligible = CHARS.filter(
       (c) =>
         (!seated || seated.includes(c)) &&
-        hand >= charUnlock[c] &&
+        hand >= (charUnlock[c] || 0) &&
         CHAR_POOLS[c].some((clip) => !played.has(clip))
     );
     if (eligible.length === 0) return null;

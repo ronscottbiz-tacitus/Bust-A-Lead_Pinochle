@@ -103,14 +103,14 @@ function SeatSlot({ seat, role, charId, open, onOpen }) {
       aria-expanded={open}
       aria-label={`${role}: ${c.name}. Change`}
       onClick={onOpen}
-      className={`group text-left min-w-0 rounded-lg overflow-hidden border-2 bg-concrete-900 transition-colors ${
+      className={`group flex flex-col text-left min-w-0 rounded-lg overflow-hidden border-2 bg-concrete-900 transition-colors ${
         open ? 'border-gold-400' : 'border-concrete-600 hover:border-concrete-300'
       }`}
     >
-      <img src={c.avatar} alt="" className="block w-full aspect-[5/4] object-cover object-top" />
-      <span className="block px-2.5 py-1.5">
-        <span className="block text-xs text-concrete-300 truncate">{role}</span>
-        <span className="block font-display font-extrabold text-xl leading-none text-concrete-50 truncate">{c.name}</span>
+      <img src={c.avatar} alt="" className="block w-full h-auto" />
+      <span className="block w-full mt-auto px-2.5 md:max-lg:px-1.5 py-1.5">
+        <span className="block text-xs md:max-lg:text-[11px] md:max-lg:tracking-tight text-concrete-300 truncate">{role}</span>
+        <span className="block font-display font-extrabold text-xl md:max-lg:text-lg leading-none md:max-lg:leading-none text-concrete-50 truncate">{c.name}</span>
       </span>
     </button>
   );
@@ -138,7 +138,7 @@ function LineUp({ heading, ids, value, takenId, testid, onPick }) {
                 on ? 'bg-concrete-700' : taken ? 'opacity-40 cursor-not-allowed' : 'hover:bg-concrete-800'
               }`}
             >
-              <img src={c.avatar} alt="" className="w-14 h-14 rounded object-cover shrink-0" />
+              <img src={c.avatar} alt="" className="w-16 h-auto rounded shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block font-display font-extrabold text-lg leading-tight text-concrete-50">
                   {c.name}, <span className="text-gold-300">{c.moniker}</span>

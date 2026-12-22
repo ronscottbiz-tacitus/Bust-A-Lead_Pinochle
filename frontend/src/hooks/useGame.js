@@ -16,6 +16,8 @@ const RENEGE_RATE = { off: 0, low: 0.02, high: 0.06 };
 const CHAR_BANNER = {
   PapaCap: "PAPACAP TALKIN' NOISE",
   Doolow: "DOOLOW RUNNIN' HIS MOUTH",
+  BabyBoy: 'BABY BOY STAYS SMOOTH',
+  Scrap: 'SCRAP AIN\'T PLAYIN\'',
   G2: 'G2 ON ONE',
 };
 
@@ -236,8 +238,8 @@ export function useGame() {
   const requestFlair = (s) => {
     const hand = s.stats?.handsPlayed ?? 0;
     const trick = hand * 25 + s.completedBooks.length;
-    // Only OG opponents (DooLow / PapaCap) actually seated can do ambient taunts.
-    const idToMgr = { doolow: 'Doolow', papacap: 'PapaCap' };
+    // Only opponents actually seated can do ambient taunts.
+    const idToMgr = { doolow: 'Doolow', papacap: 'PapaCap', babyboy: 'BabyBoy', scrap: 'Scrap' };
     const seated = ['W', 'E'].map((seat) => idToMgr[SEAT_CHAR[seat]]).filter(Boolean);
     const clip = mgrRef.current.requestFlair({ trick, hand, seated });
     if (!clip) return false;
