@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pinochle.get2.one/sitemap.xml
+Sitemap: https://bustalead.com/sitemap.xml

@@ -3,38 +3,46 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="Bus' A Lead: Cutthroat Pinochle - &quot;Behind the Wall&quot; Rules" />
+        <meta name="theme-color" content="#13100d" />
+        <title>Bus' A Lead: Free Cutthroat Pinochle, Behind the Wall Rules</title>
+        <meta name="description" content="Play three-player cutthroat pinochle free against the computer, by the rules played behind the wall in California prisons. No signup." />
+        <link rel="canonical" href="https://bustalead.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Bus' A Lead" />
+        <meta property="og:title" content="Bus' A Lead: Cutthroat Pinochle" />
+        <meta property="og:description" content="Three players, no partners, money on every hand. Cutthroat pinochle by behind the wall rules. Free, no signup." />
+        <meta property="og:url" content="https://bustalead.com/" />
+        <meta property="og:image" content="https://bustalead.com/assets/images/share-card.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Baby Boy, G2 and Scrap playing cards at a concrete table in the yard" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" type="image/webp" href="%PUBLIC_URL%/assets/avatars/avatar_g2.webp" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
-
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Bus' A Lead: Cutthroat Pinochle - "Behind the Wall" Rules</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" />
+        <link rel="preload" as="image" href="%PUBLIC_URL%/assets/images/title_splash.webp" type="image/webp" />
+        <script type="application/ld+json">
+            {"@context":"https://schema.org","@type":"VideoGame","name":"Bus' A Lead","alternateName":"Bus' A Lead: Cutthroat Pinochle","url":"https://bustalead.com/","image":"https://bustalead.com/assets/images/share-card.jpg","description":"Three-player cutthroat pinochle against the computer, by California prison rules.","genre":"Card game","gamePlatform":"Web browser","isAccessibleForFree":true,"author":{"@type":"Person","name":"Ron Scott"},"publisher":{"@type":"Organization","name":"Get2","url":"https://get2.one"}}
+        </script>
+        <style>
+            body { background: #13100d; color: #ebe3d3; }
+            .boot { max-width: 640px; margin: 0 auto; padding: 24px 16px; font: 18px/1.6 Barlow, system-ui, sans-serif; }
+            .boot a { color: #f3ca6e; }
+            .boot img { width: 100%; height: auto; }
+        </style>
     </head>
     <body>
-        <noscript>You need to enable JavaScript to run this app. <a href="/rules">Read the cutthroat pinochle rules</a>.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+        <noscript>The game needs JavaScript to run. You can still <a href="/rules">read the cutthroat pinochle rules</a>.</noscript>
+        <!-- Shown until the game loads, and read by search engines. React replaces it. -->
+        <div id="root">
+            <main class="boot">
+                <img src="%PUBLIC_URL%/assets/logo-bus-a-lead.webp" alt="Bus' A Lead" width="845" height="166" />
+                <h1>Cutthroat pinochle, behind the wall rules</h1>
+                <p>Bus' A Lead is a free three-player pinochle game with no partners and money on every hand. You play two computer opponents with an 80-card deck and a 5-card kitty, by the rules played in California prisons.</p>
+                <p><a href="/rules">Read the full rules</a></p>
+                <p>A <a href="https://get2.one">Get2</a> game by Ron Scott.</p>
+            </main>
+        </div>
     </body>
 </html>

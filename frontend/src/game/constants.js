@@ -24,7 +24,7 @@ applySeatRoster(); // initialize with defaults at module load
 // CDCR historical Maximum Monthly Canteen Draw — every seat starts the match with it.
 export const START_BANKROLL = 140;
 export const startingBankrolls = () => ({ W: START_BANKROLL, E: START_BANKROLL, P: START_BANKROLL });
-export const CARD_BACK_IMG = '/assets/get2_cardback.png';
+export const CARD_BACK_IMG = '/assets/get2_cardback.webp';
 export const TABLE_BG_IMG = '/assets/new_canteen_table.webp';
 // Clockwise seating order used for dealing and turn rotation
 export const CLOCKWISE = ['W', 'E', 'P'];
@@ -38,10 +38,10 @@ export function leftOf(seat) {
 }
 
 export const SUITS = [
-  { key: 'S', name: 'Spades', symbol: '♠', text: 'text-slate-900', neon: '#38bdf8' },
-  { key: 'H', name: 'Hearts', symbol: '♥', text: 'text-rose-600', neon: '#f43f5e' },
-  { key: 'D', name: 'Diamonds', symbol: '♦', text: 'text-orange-600', neon: '#fb923c' },
-  { key: 'C', name: 'Clubs', symbol: '♣', text: 'text-emerald-600', neon: '#34d399' },
+  { key: 'S', name: 'Spades', symbol: '♠', text: 'text-suit-s', neon: '#ebe3d3' },
+  { key: 'H', name: 'Hearts', symbol: '♥', text: 'text-suit-h', neon: '#f07a6a' },
+  { key: 'D', name: 'Diamonds', symbol: '♦', text: 'text-suit-d', neon: '#f2a541' },
+  { key: 'C', name: 'Clubs', symbol: '♣', text: 'text-suit-c', neon: '#9ccb74' },
 ];
 export const SUIT_BY_KEY = Object.fromEntries(SUITS.map((s) => [s.key, s]));
 export const SUIT_KEYS = ['S', 'H', 'D', 'C'];

@@ -1,13 +1,13 @@
 # Bus' A Lead: Cutthroat Pinochle
 
-Live at **[pinochle.get2.one](https://pinochle.get2.one)** · Rules at **[pinochle.get2.one/rules](https://pinochle.get2.one/rules)**
+Moving to **[bustalead.com](https://bustalead.com)**. Live at **[pinochle.get2.one](https://pinochle.get2.one)** · Rules at **[pinochle.get2.one/rules](https://pinochle.get2.one/rules)**
 
 A web version of California prison-style cutthroat pinochle ("Behind the Wall" rules): 3 players, an 80-card deck, a 5-card kitty, and money on every hand. You play as G2 against two AI opponents, with character-driven cutscenes instead of a plain card-game UI.
 
 ## What makes it more than a card game
 - **Pick Your Hustler**: a 5-character roster (G2, DooLow, PapaCap, Scrap, BabyBoy) in GTA San Andreas-style art, with an Opponent Picker to choose both AI rivals.
 - **Yard Reels**: a custom cutscene engine with character-specific clips, cooldown and priority throttling, and a "Play All" gallery.
-- **Reactive AI**: three difficulty levels (New Booty, Inmate, Convict). Convict mode drops legal-move hints, lets you renege, and lets the table catch you.
+- **Reactive AI**: three difficulty levels (New Fish, Inmate, Convict). Convict mode drops legal-move hints, lets you renege, and lets the table catch you.
 
 ## Stack and hosting
 - **Frontend only**: React (Create React App via craco) + Tailwind. Game state saves in the browser (localStorage). No backend or database is used.
@@ -19,6 +19,11 @@ A web version of California prison-style cutthroat pinochle ("Behind the Wall" r
 The game renders in the browser, so pages meant for Google and AI search are plain HTML in `frontend/public/`:
 - `public/rules/index.html` → `/rules`
 - `public/sitemap.xml` and `public/robots.txt`. Add every new static page to the sitemap.
+
+## Moving to bustalead.com
+Saves live in each player's browser, tied to the address. `frontend/src/game/moveSave.js` carries them over: once `MOVE_IS_LIVE` is `true`, pinochle.get2.one sends each visitor to bustalead.com with their bankrolls and stats, once. A player who already has a game there is asked which one to keep.
+
+Keep pinochle.get2.one attached to the Vercel project, and don't add a redirect for its home page. A server redirect runs before the browser can read the save.
 
 ## Run locally
 ```bash

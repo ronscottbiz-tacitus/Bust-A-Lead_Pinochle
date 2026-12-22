@@ -4,7 +4,7 @@ import { SEAT_LABEL, SUIT_BY_KEY, SEATS, SUIT_KEYS, SEAT_AVATAR } from '../game/
 import { legalPlays } from '../game/trick';
 import { sortHand } from '../game/deck';
 import { computeMeld } from '../game/meld';
-import { saveTarget, booksToMake, potentialLosers, laydownRoom, LAYDOWN_MARGIN } from '../game/scoring';
+import { saveTarget, potentialLosers, laydownRoom, LAYDOWN_MARGIN } from '../game/scoring';
 import { AvatarTaunt } from './CutsceneOverlay';
 import { Volume2, VolumeX, BookOpen, Coins, Layers, BarChart3, History, RefreshCw, Sparkles, AlertTriangle, ChevronDown, MoreVertical, Film, Video, VideoOff, Flag } from 'lucide-react';
 
@@ -21,10 +21,10 @@ function MultiplierBadge({ mult, compact = false }) {
     <span
       data-testid="multiplier-badge"
       className={`font-mono-stat font-black rounded-full border ${
-        mult >= 4 ? 'bg-rose-500/20 border-rose-400 text-rose-200 gold-pulse' : 'bg-fuchsia-500/20 border-fuchsia-400/70 text-fuchsia-200'
-      } ${compact ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 py-0.5 text-[10px] lg:text-[11px] tracking-wide'}`}
+        mult >= 4 ? 'bg-brick-500/20 border-brick-400 text-brick-200 gold-pulse' : 'bg-rust-500/20 border-rust-400/70 text-rust-200'
+      } ${compact ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-0.5 text-[11px] lg:text-[11px]'}`}
     >
-      {compact ? `×${mult}` : `[ MULTIPLIER: ${mult}x ]`}
+      {compact ? `×${mult}` : `×${mult} stakes`}
     </span>
   );
 }
@@ -37,7 +37,7 @@ function ThrowInButton({ state, onThrowIn, compact = false }) {
       data-testid="throw-in-btn"
       onClick={onThrowIn}
       title="Throw It In — surrender the hand (Hard Set)"
-      className={`rounded-lg bg-rose-600/20 border border-rose-400/60 text-rose-200 hover:bg-rose-600/35 transition-colors flex items-center justify-center gap-1 font-bold ${
+      className={`rounded-lg bg-brick-600/20 border border-brick-400/60 text-brick-200 hover:bg-brick-600/35 transition-colors flex items-center justify-center gap-1 font-bold ${
         compact ? 'w-9 h-9' : 'px-2.5 py-2 text-[11px] rounded-md'
       }`}
     >
@@ -145,7 +145,7 @@ function TrumpBadge({ trump }) {
     return (
       <span
         data-testid="trump-badge"
-        className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-400 border border-slate-700"
+        className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-concrete-800/70 text-concrete-400 border border-concrete-700"
       >
         NO TRUMP
       </span>
@@ -157,8 +157,8 @@ function TrumpBadge({ trump }) {
       data-testid="trump-badge"
       className={`px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1 ${
         spades
-          ? 'bg-yellow-500/10 border-yellow-400 text-yellow-300 gold-pulse'
-          : 'bg-cyan-500/10 border-cyan-400/60 text-cyan-200'
+          ? 'bg-gold-500/10 border-gold-400 text-gold-300 gold-pulse'
+          : 'bg-gold-500/10 border-gold-400/60 text-gold-200'
       }`}
     >
       <span style={{ color: spades ? '#facc15' : su.neon }} className="text-sm">
@@ -191,22 +191,14 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
   if (mobile) {
     return (
       <header className="fixed top-0 inset-x-0 z-50 h-12 flex items-center justify-between px-3 glass border-b border-white/10">
-        <a
-          href="https://get2.one"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="get2-logo-link"
-          className="flex items-center hover:opacity-85 shrink-0"
-        >
-          <img src="/assets/get2-logo_bal_blk.png" alt="Get2" className="h-7 w-auto object-contain" />
-        </a>
+        <img src="/assets/logo-bus-a-lead.webp" alt="Bus' A Lead" width="845" height="166" className="h-5 w-auto shrink-0" />
         <div
           data-testid="mobile-status-pill"
-          className="flex items-center gap-1 text-[10px] font-mono-stat text-slate-200 bg-slate-900/70 rounded-full px-2 h-8 border border-slate-700 min-w-0 whitespace-nowrap shrink"
+          className="flex items-center gap-1 text-[11px] font-mono-stat text-concrete-200 bg-concrete-900/70 rounded-full px-2 h-8 border border-concrete-700 min-w-0 whitespace-nowrap shrink"
         >
-          <span className="text-emerald-300">${pot}</span>
+          <span className="text-cash-300">${pot}</span>
           <MultiplierBadge mult={mult} compact />
-          <span className="text-slate-600">•</span>
+          <span className="text-concrete-600">•</span>
           <span style={{ color: su ? su.neon : '#64748b' }} className="text-sm font-black leading-none">
             {su ? su.symbol : '—'}
           </span>
@@ -217,19 +209,19 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
             <button
               data-testid="meld-pill"
               onClick={onOpenMeld}
-              className="h-9 px-2 rounded-lg text-[11px] font-bold bg-amber-500/15 border border-amber-400/60 text-amber-200"
+              className="h-9 px-2 rounded-lg text-[11px] font-bold bg-gold-500/15 border border-gold-400/60 text-gold-200"
             >
               {pillTotal}p
             </button>
           )}
-          <button data-testid="rules-btn" onClick={onOpenRules} className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-800/70 border border-slate-700 text-slate-300 active:bg-slate-700" aria-label="Rules">
+          <button data-testid="rules-btn" onClick={onOpenRules} className="w-9 h-9 flex items-center justify-center rounded-lg bg-concrete-800/70 border border-concrete-700 text-concrete-300 active:bg-concrete-700" aria-label="Rules">
             <BookOpen size={17} />
           </button>
-          <button data-testid="stats-btn" onClick={onOpenStats} className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-800/70 border border-slate-700 text-slate-300 active:bg-slate-700" aria-label="Stats">
+          <button data-testid="stats-btn" onClick={onOpenStats} className="w-9 h-9 flex items-center justify-center rounded-lg bg-concrete-800/70 border border-concrete-700 text-concrete-300 active:bg-concrete-700" aria-label="Stats">
             <BarChart3 size={17} />
           </button>
           <div className="relative">
-            <button data-testid="menu-btn" onClick={() => setMenu((m) => !m)} className="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-800/70 border border-slate-700 text-slate-300 active:bg-slate-700" aria-label="Menu">
+            <button data-testid="menu-btn" onClick={() => setMenu((m) => !m)} className="w-9 h-9 flex items-center justify-center rounded-lg bg-concrete-800/70 border border-concrete-700 text-concrete-300 active:bg-concrete-700" aria-label="Menu">
               <MoreVertical size={17} />
             </button>
             {menu && (
@@ -240,21 +232,21 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
                     setMenu(false);
                     onOpenCinematics();
                   }}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-amber-200 hover:bg-white/5"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-gold-200 hover:bg-white/5"
                 >
                   <Film size={15} /> Yard Reels
                 </button>
                 <button
                   data-testid="sound-toggle"
                   onClick={onToggleSound}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-concrete-200 hover:bg-white/5"
                 >
                   {s.settings.sound ? <Volume2 size={15} /> : <VolumeX size={15} />} Sound: {s.settings.sound ? 'On' : 'Off'}
                 </button>
                 <button
                   data-testid="taunt-audio-toggle"
                   onClick={onToggleTaunts}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/5"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-concrete-200 hover:bg-white/5"
                 >
                   {s.settings.muteTaunts ? <VideoOff size={15} /> : <Video size={15} />} Cutscenes: {s.settings.muteTaunts ? 'Muted' : 'On'}
                 </button>
@@ -264,7 +256,7 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
                     setMenu(false);
                     onNewGame();
                   }}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-fuchsia-200 hover:bg-fuchsia-500/10"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm text-rust-200 hover:bg-rust-500/10"
                 >
                   <RefreshCw size={15} /> New Game
                 </button>
@@ -274,7 +266,7 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
         </div>
         {(s.phase === 'play' || s.phase === 'settlement') && (
           <div className="absolute top-12 inset-x-0 h-8 flex items-center justify-center pointer-events-none">
-            <div data-testid="mobile-book-pill" className="px-2.5 py-0.5 rounded-full text-[10px] font-mono-stat bg-slate-900/80 border border-slate-700 text-slate-200">
+            <div data-testid="mobile-book-pill" className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-stat bg-concrete-900/80 border border-concrete-700 text-concrete-200">
               Book {Math.min(s.trickNo, 25)}/25 · Bidder {bidderBooks}/{bench}
             </div>
           </div>
@@ -285,48 +277,31 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 h-16 glass px-3 sm:px-6 flex items-center gap-3">
-      <div className="flex items-center gap-3 shrink-0">
-        <a
-          href="https://get2.one"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="get2-logo-link"
-          className="flex items-center hover:opacity-85 transition-opacity shrink-0"
-        >
-          <img src="/assets/get2-logo_bal_blk.png" alt="Get2" className="h-9 w-auto object-contain" />
-        </a>
-        <div className="font-display font-black text-base lg:text-lg tracking-tight text-cyan-300 leading-none whitespace-nowrap">
-          BUS'<span className="text-fuchsia-400">·</span>A<span className="text-fuchsia-400">·</span>LEAD
-        </div>
-      </div>
+      <img src="/assets/logo-bus-a-lead.webp" alt="Bus' A Lead" width="845" height="166" className="h-7 lg:h-8 w-auto shrink-0" />
 
       <div className="flex-1 flex justify-center min-w-0">
         <div
           data-testid="status-capsule"
-          className="flex items-center gap-2 font-mono-stat text-[11px] lg:text-xs bg-slate-900/60 border border-slate-700 rounded-full px-3 py-1.5 max-w-full overflow-hidden whitespace-nowrap"
+          className="flex items-center gap-2 font-mono-stat text-[11px] lg:text-xs bg-concrete-900/60 border border-concrete-700 rounded-full px-3 py-1.5 max-w-full overflow-hidden whitespace-nowrap"
         >
-          <span className="text-emerald-300">Stake: ${pot}</span>
-          <span className="text-slate-600">•</span>
-          <span className="text-slate-300">
+          <span className="text-cash-300">Stake: ${pot}</span>
+          <span className="text-concrete-600">•</span>
+          <span className="text-concrete-300">
             Trump:{' '}
             <span style={{ color: su ? su.neon : '#64748b' }} className="text-sm font-black leading-none">
               {su ? su.symbol : '—'}
             </span>
           </span>
-          <span className="text-slate-600">•</span>
-          <span className="text-slate-300">
+          <span className="text-concrete-600 hidden xl:inline">•</span>
+          <span className="text-concrete-300 hidden xl:inline">
             Table: {STAKE_LABEL[stakes] || `$${stakes}`}
           </span>
           <MultiplierBadge mult={mult} />
           {(s.phase === 'play' || s.phase === 'settlement') && (
             <>
-              <span className="text-slate-600 hidden lg:inline">•</span>
-              <span data-testid="trick-counter" className="hidden lg:inline text-slate-200">
+              <span className="text-concrete-600 hidden lg:inline">•</span>
+              <span data-testid="trick-counter" className="hidden lg:inline text-concrete-200">
                 Book {Math.min(s.trickNo, 25)}/25
-              </span>
-              <span className="text-slate-600 hidden lg:inline">•</span>
-              <span data-testid="book-tracker" className="hidden lg:inline text-emerald-300">
-                Books {bidderBooks}/{bench}
               </span>
             </>
           )}
@@ -338,7 +313,7 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
           <button
             data-testid="meld-pill"
             onClick={onOpenMeld}
-            className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/60 text-amber-200 hover:bg-amber-500/25 transition-colors flex items-center gap-1"
+            className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-500/15 border border-gold-400/60 text-gold-200 hover:bg-gold-500/25 transition-colors flex items-center gap-1"
           >
             <Layers size={12} /> {SEAT_LABEL[s.bidWinner]} Meld: {pillTotal} pts <ChevronDown size={12} />
           </button>
@@ -346,46 +321,50 @@ export function Header({ state, onToggleSound, onToggleTaunts, onOpenRules, onOp
         <button
           data-testid="cinematics-btn"
           onClick={onOpenCinematics}
-          className="px-2.5 py-2 rounded-md bg-amber-500/15 border border-amber-400/50 text-amber-200 hover:bg-amber-500/25 transition-colors flex items-center gap-1 text-[11px] font-bold"
+          className="px-2.5 py-2 rounded-md bg-gold-500/15 border border-gold-400/50 text-gold-200 hover:bg-gold-500/25 transition-colors flex items-center gap-1 text-[11px] font-bold"
         >
           <Film size={16} /> <span className="hidden lg:inline">Yard Reels</span>
         </button>
         <button
+          aria-label="Stats"
           data-testid="stats-btn"
           onClick={onOpenStats}
-          className="p-2 rounded-md bg-slate-800/70 border border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors"
+          className="p-2 rounded-md bg-concrete-800/70 border border-concrete-700 text-concrete-300 hover:text-gold-300 hover:border-gold-500/50 transition-colors"
         >
           <BarChart3 size={16} />
         </button>
         <button
+          aria-label="Rules"
           data-testid="rules-btn"
           onClick={onOpenRules}
-          className="p-2 rounded-md bg-slate-800/70 border border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors"
+          className="p-2 rounded-md bg-concrete-800/70 border border-concrete-700 text-concrete-300 hover:text-gold-300 hover:border-gold-500/50 transition-colors"
         >
           <BookOpen size={16} />
         </button>
         <button
+          aria-label="Sound"
           data-testid="sound-toggle"
           onClick={onToggleSound}
-          className="p-2 rounded-md bg-slate-800/70 border border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors"
+          className="p-2 rounded-md bg-concrete-800/70 border border-concrete-700 text-concrete-300 hover:text-gold-300 hover:border-gold-500/50 transition-colors"
         >
           {s.settings.sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
         </button>
         <ThrowInButton state={s} onThrowIn={onThrowIn} />
         <button
+          aria-label="Cutscene audio"
           data-testid="taunt-audio-toggle"
           onClick={onToggleTaunts}
           title={s.settings.muteTaunts ? 'Cutscene audio muted' : 'Cutscene audio on'}
-          className="p-2 rounded-md bg-slate-800/70 border border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors"
+          className="p-2 rounded-md bg-concrete-800/70 border border-concrete-700 text-concrete-300 hover:text-gold-300 hover:border-gold-500/50 transition-colors"
         >
           {s.settings.muteTaunts ? <VideoOff size={16} /> : <Video size={16} />}
         </button>
         <button
           data-testid="new-game-header-btn"
           onClick={onNewGame}
-          className="px-2.5 py-2 rounded-md bg-fuchsia-500/15 border border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-500/25 transition-colors flex items-center gap-1 text-[11px] font-bold"
+          className="px-2.5 py-2 rounded-md bg-rust-500/15 border border-rust-400/50 text-rust-200 hover:bg-rust-500/25 transition-colors flex items-center gap-1 text-[11px] font-bold"
         >
-          <RefreshCw size={14} /> <span className="hidden lg:inline">New Game</span>
+          <RefreshCw size={14} /> <span className="hidden lg:inline">New game</span>
         </button>
       </div>
     </header>
@@ -411,10 +390,10 @@ function ReactionBadge({ reaction, testid, className = '' }) {
     <div
       key={reaction.key}
       data-testid={testid}
-      className={`react-pop absolute z-30 px-2.5 py-0.5 rounded-full text-xs font-display font-black whitespace-nowrap border shadow-[0_0_16px_rgba(52,211,153,0.75)] ${
+      className={`react-pop absolute z-30 px-2.5 py-0.5 rounded-full text-base font-display font-extrabold whitespace-nowrap border ${
         reaction.tone === 'bad'
-          ? 'bg-rose-500/25 border-rose-400 text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.7)]'
-          : 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
+          ? 'bg-brick-500/25 border-brick-400 text-brick-200'
+          : 'bg-cash-500/25 border-cash-400 text-cash-200'
       } ${className}`}
     >
       {reaction.text}
@@ -446,23 +425,23 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
         : null
       : s.phase === 'laydown' && seat !== s.bidWinner
       ? laydownVerdict === true
-        ? 'CHALLENGE!'
+        ? 'Challenge!'
         : laydownVerdict === false
         ? 'Concede'
         : 'Thinking…'
       : null;
   const bubbleCls =
     bubbleText === 'Pass' || bubbleText === 'Concede'
-      ? 'bg-slate-800 border-slate-600 text-slate-300'
+      ? 'bg-concrete-800 border-concrete-600 text-concrete-300'
       : bubbleText === 'Thinking…'
-      ? 'bg-slate-800/80 border-cyan-500/40 text-cyan-200'
-      : bubbleText === 'CHALLENGE!'
-      ? 'bg-rose-600/30 border-rose-400 text-rose-100 gold-pulse'
-      : 'bg-yellow-500/20 border-yellow-400/70 text-yellow-200';
+      ? 'bg-concrete-800/80 border-gold-500/40 text-gold-200'
+      : bubbleText === 'Challenge!'
+      ? 'bg-brick-600/30 border-brick-400 text-brick-100 gold-pulse'
+      : 'bg-gold-500/20 border-gold-400/70 text-gold-200';
   const aces = s.defenderAces[seat];
   const vp = useViewport();
   const mobile = vp.mobile || vp.landscape;
-  const ringCls = isTurn ? 'ring-2 ring-cyan-400 neon-cyan' : isBidder ? 'ring-2 ring-yellow-400/70' : '';
+  const ringCls = isTurn ? 'ring-2 ring-gold-400' : isBidder ? 'ring-2 ring-rust-400' : '';
 
   // Mobile (<768px): compact horizontal seat card (avatar + stats) — no face-down fan —
   // so both opponents fit in a ~90px strip under the header and never collide with panels.
@@ -474,36 +453,36 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
         className={`absolute ${corner} flex flex-col ${left ? 'items-start' : 'items-end'} gap-1 z-20 max-w-[48vw]`}
       >
         <div
-          className={`relative flex items-center gap-2 glass rounded-xl pl-1.5 pr-2 py-1.5 transition-all duration-200 ${ringCls} ${isActiveBidder ? 'bid-glow' : ''}`}
+          className={`relative flex items-center gap-2 glass rounded-xl pl-1.5 pr-2 py-1.5 transition duration-200 ${ringCls} ${isActiveBidder ? 'bid-glow' : ''}`}
         >
           <ReactionBadge reaction={reaction} testid={`reaction-${seat}`} className="-top-3 left-1/2 -translate-x-1/2" />
           <div
-            className={`relative w-11 h-11 rounded-lg overflow-hidden border-2 bg-slate-900 flex items-center justify-center font-display font-black text-lg shrink-0 ${
-              isTurn ? 'border-cyan-300' : isBidder ? 'border-yellow-400/80' : left ? 'border-fuchsia-500/60 text-fuchsia-300' : 'border-cyan-500/50 text-cyan-300'
+            className={`relative w-11 h-11 rounded-lg overflow-hidden border-2 bg-concrete-900 flex items-center justify-center font-display font-extrabold text-lg shrink-0 ${
+              isTurn ? 'border-gold-300' : isBidder ? 'border-rust-400' : 'border-concrete-600'
             }`}
           >
-            <span className="absolute inset-0 flex items-center justify-center text-slate-500 select-none pointer-events-none">{SEAT_LABEL[seat][0]}</span>
+            <span className="absolute inset-0 flex items-center justify-center text-concrete-500 select-none pointer-events-none">{SEAT_LABEL[seat][0]}</span>
             <img src={SEAT_AVATAR[seat]} alt={SEAT_LABEL[seat]} className="relative w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <AvatarTaunt taunt={taunt} seat={seat} onDone={onTauntDone} />
-            {isBidder && <div className="absolute top-0 right-0 bg-yellow-400 text-black text-[7px] font-black px-1 rounded-bl shadow">BID</div>}
+            {isBidder && <div className="absolute inset-x-0 bottom-0 bg-rust-400 text-concrete-950 text-[11px] font-bold leading-[14px] text-center">Bid</div>}
           </div>
           <div className="flex flex-col leading-tight min-w-0">
-            <div className={`font-display font-black text-xs tracking-tight truncate ${left ? 'text-fuchsia-300' : 'text-cyan-300'}`}>{SEAT_LABEL[seat]}</div>
-            <div data-testid={`seat-bankroll-${seat}`} className="flex items-center gap-1 font-mono-stat text-[10px] font-bold text-emerald-300">
-              <Coins size={9} className="text-yellow-400" /> {money(s.bankrolls[seat])}
+            <div className={`font-display font-extrabold text-base leading-none truncate text-concrete-50`}>{SEAT_LABEL[seat]}</div>
+            <div data-testid={`seat-bankroll-${seat}`} className="flex items-center gap-1 font-mono-stat text-[11px] font-bold text-cash-300">
+              <Coins size={9} className="text-gold-400" /> {money(s.bankrolls[seat])}
             </div>
             <div className="flex items-center gap-1 mt-0.5 flex-wrap">
               {seat === s.dealer && (
-                <span data-testid={`dealer-chip-${seat}`} className="text-[7px] font-black uppercase px-1 py-px rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-200">D</span>
+                <span data-testid={`dealer-chip-${seat}`} className="text-[11px] font-black px-1 py-px rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-200">D</span>
               )}
               {showBooks && (
-                <span data-testid={`seat-books-${seat}`} className="text-[9px] font-mono-stat text-cyan-300">
+                <span data-testid={`seat-books-${seat}`} className="text-[11px] font-mono-stat text-gold-300">
                   Bk {seatBooks(s, seat)}{seat === s.bidWinner ? `/${bench}` : ''}
                 </span>
               )}
-              <span data-testid={`facedown-fan-${seat}`} className="text-[9px] font-mono-stat text-slate-400">{count}♠</span>
+              <span data-testid={`facedown-fan-${seat}`} className="text-[11px] font-mono-stat text-concrete-400">{count} left</span>
               {status && (
-                <span data-testid={`seat-status-${seat}`} className={`text-[8px] font-bold px-1.5 py-px rounded-full ${status === 'PASS' ? 'bg-slate-700 text-slate-400' : 'bg-cyan-500/20 text-cyan-200'}`}>
+                <span data-testid={`seat-status-${seat}`} className={`text-[11px] font-bold px-1.5 py-px rounded-full ${status === 'PASS' ? 'bg-concrete-700 text-concrete-400' : 'bg-gold-500/20 text-gold-200'}`}>
                   {status}
                 </span>
               )}
@@ -513,18 +492,18 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
         {bubbleText && (
           <div
             data-testid={`bubble-${seat}`}
-            className={`pop-in px-2 py-0.5 rounded-xl text-[10px] font-sub font-bold border shadow-lg ${bubbleCls}`}
+            className={`pop-in px-2 py-0.5 rounded-xl text-[11px] font-sub font-bold border shadow-lg ${bubbleCls}`}
           >
             {bubbleText}
           </div>
         )}
         {(aces === 'single' || aces === 'double') && (
-          <div data-testid={`aces-badge-${seat}`} className="pop-in px-1.5 py-px rounded-full text-[9px] font-bold bg-yellow-500/20 border border-yellow-400 text-yellow-200 flex items-center gap-1">
+          <div data-testid={`aces-badge-${seat}`} className="pop-in px-1.5 py-px rounded-full text-[11px] font-bold bg-gold-500/20 border border-gold-400 text-gold-200 flex items-center gap-1">
             <Sparkles size={9} /> {aces === 'double' ? '1000 Aces!' : 'Aces'}
           </div>
         )}
         {seat === s.bidWinner && s.bidderAcesDeclared && (
-          <div data-testid={`bidder-aces-badge-${seat}`} className="pop-in px-1.5 py-px rounded-full text-[9px] font-bold bg-amber-500/25 border border-amber-400 text-amber-100 flex items-center gap-1">
+          <div data-testid={`bidder-aces-badge-${seat}`} className="pop-in px-1.5 py-px rounded-full text-[11px] font-bold bg-gold-500/25 border border-gold-400 text-gold-100 flex items-center gap-1">
             <Sparkles size={9} /> Aces
           </div>
         )}
@@ -546,25 +525,23 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
         </div>
       )}
       <div
-        className={`relative flex flex-col items-center gap-1.5 glass rounded-2xl px-3 py-2.5 transition-all duration-200 ${
-          isTurn ? 'ring-4 ring-cyan-400 neon-cyan scale-105' : isBidder ? 'ring-2 ring-yellow-400/70' : ''
+        className={`relative flex flex-col items-center gap-1.5 glass rounded-2xl px-3 py-2.5 transition duration-200 ${
+          isTurn ? 'ring-[3px] ring-gold-400 scale-105' : isBidder ? 'ring-2 ring-rust-400' : ''
         } ${isActiveBidder ? 'bid-glow' : ''}`}
       >
         <ReactionBadge reaction={reaction} testid={`reaction-${seat}`} className="-top-3 left-1/2 -translate-x-1/2" />
         <div
-          className={`relative w-14 h-14 md:w-16 md:h-16 lg:w-24 lg:h-24 rounded-2xl overflow-hidden border-[3px] bg-slate-900 flex items-center justify-center font-display font-black text-2xl ${
+          className={`relative w-14 h-14 md:w-16 md:h-16 lg:w-24 lg:h-24 rounded-2xl overflow-hidden border-[3px] bg-concrete-900 flex items-center justify-center font-display font-extrabold text-2xl ${
             isTurn
-              ? 'border-cyan-300'
+              ? 'border-gold-300'
               : isBidder
-              ? 'border-yellow-400/80'
-              : seat === 'W'
-              ? 'border-fuchsia-500/60 text-fuchsia-300'
-              : 'border-cyan-500/50 text-cyan-300'
+              ? 'border-rust-400'
+              : 'border-concrete-600'
           }`}
         >
           {SEAT_AVATAR[seat] ? (
             <>
-              <span className="absolute inset-0 flex items-center justify-center text-slate-500 select-none pointer-events-none">
+              <span className="absolute inset-0 flex items-center justify-center text-concrete-500 select-none pointer-events-none">
                 {SEAT_LABEL[seat][0]}
               </span>
               <img
@@ -580,39 +557,37 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
             SEAT_LABEL[seat][0]
           )}
           {isTurn && (
-            <div className="absolute inset-0 rounded-2xl ring-4 ring-inset ring-cyan-400/50 animate-pulse pointer-events-none" />
+            <div className="absolute inset-0 rounded-2xl ring-4 ring-inset ring-gold-400/40 animate-pulse pointer-events-none" />
           )}
           <AvatarTaunt taunt={taunt} seat={seat} onDone={onTauntDone} />
           {isBidder && (
-            <div className="absolute top-0.5 right-0.5 bg-yellow-400 text-black text-[8px] font-black px-1 rounded-full shadow">
-              BID
+            <div className="absolute top-0.5 right-0.5 bg-rust-400 text-concrete-950 text-[11px] font-black px-1 rounded-full shadow">
+              Bid
             </div>
           )}
         </div>
         <div className="flex flex-col items-center leading-tight">
           <div
-            className={`font-display font-black text-sm tracking-tight ${
-              seat === 'W' ? 'text-fuchsia-300' : 'text-cyan-300'
-            }`}
+            className={`font-display font-extrabold text-xl text-concrete-50`}
           >
             {SEAT_LABEL[seat]}
           </div>
           <div
             data-testid={`seat-bankroll-${seat}`}
-            className="mt-0.5 flex items-center gap-1 font-mono-stat text-[11px] font-bold text-emerald-300 bg-slate-900/70 rounded-full px-2 py-0.5 border border-slate-700"
+            className="mt-0.5 flex items-center gap-1 font-mono-stat text-[11px] font-bold text-cash-300 bg-concrete-900/70 rounded-full px-2 py-0.5 border border-concrete-700"
           >
-            <Coins size={10} className="text-yellow-400" /> {money(s.bankrolls[seat])}
+            <Coins size={10} className="text-gold-400" /> {money(s.bankrolls[seat])}
           </div>
           {seat === s.dealer && (
             <div
               data-testid={`dealer-chip-${seat}`}
-              className="mt-0.5 text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-200"
+              className="mt-0.5 text-[11px] font-black px-1.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-200"
             >
               Dealer
             </div>
           )}
           {showBooks && (
-            <div data-testid={`seat-books-${seat}`} className="mt-0.5 text-[10px] font-mono-stat text-cyan-300">
+            <div data-testid={`seat-books-${seat}`} className="mt-0.5 text-[11px] font-mono-stat text-gold-300">
               Books: {seatBooks(s, seat)}
               {seat === s.bidWinner ? ` / ${bench}` : ''}
             </div>
@@ -621,8 +596,8 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
         {status && (
           <span
             data-testid={`seat-status-${seat}`}
-            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-              status === 'PASS' ? 'bg-slate-700 text-slate-400' : 'bg-cyan-500/20 text-cyan-200'
+            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+              status === 'PASS' ? 'bg-concrete-700 text-concrete-400' : 'bg-gold-500/20 text-gold-200'
             }`}
           >
             {status}
@@ -632,7 +607,7 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
       {(aces === 'single' || aces === 'double') && (
         <div
           data-testid={`aces-badge-${seat}`}
-          className="pop-in px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/20 border border-yellow-400 text-yellow-200 flex items-center gap-1 shadow-[0_0_12px_rgba(255,199,0,0.6)]"
+          className="pop-in px-2 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/20 border border-gold-400 text-gold-200 flex items-center gap-1"
         >
           <Sparkles size={10} /> {aces === 'double' ? '1000 Aces!' : 'Aces Declared'}
         </div>
@@ -640,7 +615,7 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
       {seat === s.bidWinner && s.bidderAcesDeclared && (
         <div
           data-testid={`bidder-aces-badge-${seat}`}
-          className="pop-in px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400 text-amber-100 flex items-center gap-1 shadow-[0_0_12px_rgba(255,199,0,0.6)]"
+          className="pop-in px-2 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/25 border border-gold-400 text-gold-100 flex items-center gap-1"
         >
           <Sparkles size={10} /> Aces Declared
         </div>
@@ -651,7 +626,7 @@ function Seat({ state, seat, corner, reaction, taunt, onTauntDone }) {
             <Card size={expose ? 'sm' : 'xs'} faceDown={!expose} card={expose ? c : null} />
           </div>
         ))}
-        <span className="ml-1 self-center text-[10px] font-mono-stat text-slate-400">{count}</span>
+        <span className="ml-1 self-center text-[11px] font-mono-stat text-concrete-400">{count}</span>
       </div>
     </div>
   );
@@ -664,9 +639,9 @@ function TrickCard({ play }) {
     P: 'bottom-2 left-1/2 -translate-x-1/2',
   };
   return (
-    <div className={`absolute ${posMap[play.seat]} pop-in`}>
+    <div className={`absolute ${posMap[play.seat]} slam`}>
       <Card card={play.card} size="md" />
-      <div className="text-center text-[9px] font-mono-stat text-slate-400 mt-0.5">{SEAT_LABEL[play.seat]}</div>
+      <div className="text-center text-sm font-semibold text-concrete-100 mt-0.5">{SEAT_LABEL[play.seat]}</div>
     </div>
   );
 }
@@ -683,12 +658,12 @@ function CenterArea({ state }) {
         <div className="flex flex-col items-center gap-1 sm:gap-2">
           {s.phase === 'auction' && (
             <div data-testid="auction-log" className="flex flex-col items-center gap-1">
-              <div className="text-[10px] font-sub uppercase tracking-widest text-cyan-300/70">Auction</div>
+              <div className="text-[11px] font-sub text-gold-300/70">Auction</div>
               <div className="glass rounded-lg px-3 py-1.5 text-center">
-                <div className="text-[11px] font-mono-stat text-slate-300">
-                  High Bid: <b className="text-yellow-300">{s.bid == null ? '—' : `$${s.bid}`}</b>
+                <div className="text-[11px] font-mono-stat text-concrete-300">
+                  High Bid: <b className="text-gold-300">{s.bid == null ? '—' : `$${s.bid}`}</b>
                 </div>
-                <div className="text-[10px] font-sub text-slate-400">
+                <div className="text-[11px] font-sub text-concrete-400">
                   {s.highBidder ? `${SEAT_LABEL[s.highBidder]} leading` : 'No bids yet'}
                 </div>
               </div>
@@ -696,8 +671,8 @@ function CenterArea({ state }) {
           )}
           {showKitty && (
             <div data-testid="kitty-pile" className="flex flex-col items-center gap-1">
-              <div className="text-[10px] font-sub uppercase tracking-[0.28em] text-amber-400/80 font-bold">
-                {s.kittyCollected ? 'KITTY COLLECTED' : 'THE KITTY'}
+              <div className="text-[11px] font-sub text-gold-400/80 font-bold">
+                {s.kittyCollected ? 'Kitty collected' : 'The kitty'}
               </div>
               <div className="flex">
                 {s.kitty.map((c, i) => (
@@ -718,7 +693,7 @@ function CenterArea({ state }) {
         <div
           data-testid="contract-badge"
           className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none ${
-            s.trick.length ? 'opacity-30' : 'opacity-95'
+            s.trick.length ? 'opacity-0' : 'opacity-100'
           } transition-opacity`}
         >
           <div
@@ -727,17 +702,17 @@ function CenterArea({ state }) {
           >
             {su.symbol}
           </div>
-          <div className="text-[11px] font-mono-stat text-slate-200 mt-1">Contract: {s.bid}</div>
-          <div className="text-[11px] font-mono-stat text-emerald-300">
-            Books to Save: {bench} / Target: 50
+          <div className="text-sm font-mono-stat font-semibold text-concrete-50 mt-1">Contract {s.bid}</div>
+          <div className="text-sm font-mono-stat text-cash-300">
+            {bench} books to save
           </div>
         </div>
       )}
       {s.phase === 'play' && s.trick.map((p) => <TrickCard key={p.card.id} play={p} />)}
       {s.phase === 'play' && s.trick.length === 0 && s.lastTrickWinner && (
-        <div className="absolute bottom-1 text-center text-[11px] font-sub text-slate-500">
-          <div className="uppercase tracking-widest text-[9px]">Last book</div>
-          <div className="text-cyan-300 font-bold">{SEAT_LABEL[s.lastTrickWinner]} won</div>
+        <div className="absolute bottom-1 text-center text-[11px] font-sub text-concrete-500">
+          <div className=" text-[11px]">Last book</div>
+          <div className="text-gold-300 font-bold">{SEAT_LABEL[s.lastTrickWinner]} won</div>
         </div>
       )}
     </div>
@@ -759,7 +734,7 @@ export function HandTray({ state, onCardClick }) {
   // Desktop uses larger cards; tablet/landscape uses medium cards for the same clean fan.
   const fanSize = isDesktop ? 'lg' : 'md';
   const cardW = isDesktop ? 80 : 56;
-  const avail = Math.min(winW - 32, 1500);
+  const avail = Math.min(winW - (isDesktop ? 130 : 48), 1500); // leave room for the tilted end cards
   const needed = n > 1 ? (n * cardW - avail) / (n - 1) : 0;
   const overlap = -Math.min(Math.max(needed, 16), cardW - 20);
 
@@ -833,12 +808,12 @@ export function HandTray({ state, onCardClick }) {
           {hand.map((c) => {
             const i = idx.get(c.id);
             const mid = (n - 1) / 2;
-            const rot = (i - mid) * (landscape ? 1.1 : 1.6);
+            const rot = (i - mid) * (landscape ? 1.1 : 1.25);
             const lift = Math.abs(i - mid) * (landscape ? 0.9 : 2.0);
             return (
               <div
                 key={c.id}
-                className="hover:-translate-y-8 hover:scale-110 hover:z-40 transition-all duration-150"
+                className="hover:-translate-y-8 hover:scale-110 hover:z-40 transition duration-150"
                 style={{
                   marginLeft: i === 0 ? 0 : overlap,
                   transform: `rotate(${rot}deg) translateY(${lift}px)`,
@@ -863,43 +838,28 @@ export function SaveHUD({ state }) {
   // Mobile: the header book pill ("Book x/25 · Bidder n/bench") already carries this; skip the panel.
   if (mobile || !['play', 'settlement'].includes(s.phase) || !s.bidWinner) return null;
   const meldTotal = s.meld[s.bidWinner]?.total || 0;
-  const needed = booksToMake({ bid: s.bid, meldTotal });
   const bench = saveTarget({ bid: s.bid, meldTotal, goingDouble: s.goingDouble });
   const won = s.books[s.bidWinner] + s.buriedBooks;
   const pct = Math.min(100, Math.round((won / Math.max(bench, 1)) * 100));
   return (
     <div
       data-testid="save-hud"
-      className="fixed top-[68px] left-1/2 -translate-x-1/2 z-30 glass rounded-xl px-3 py-2 flex flex-col items-center gap-1.5 w-[min(94vw,540px)]"
+      className="fixed top-[68px] left-1/2 -translate-x-1/2 z-30 glass rounded-xl px-3 py-2 flex flex-col items-center gap-1.5 w-[min(94vw,460px)]"
     >
-      <div className="flex items-center gap-2 sm:gap-3 text-[11px] font-mono-stat flex-nowrap whitespace-nowrap justify-center">
-        <span className="text-slate-300">
-          Bid <b className="text-yellow-300">{s.bid}</b>
+      <div className="flex items-baseline justify-between gap-4 w-full text-sm font-mono-stat whitespace-nowrap">
+        <span className="text-concrete-100">
+          <b className="font-display font-extrabold text-lg leading-none text-concrete-50">{SEAT_LABEL[s.bidWinner]}</b>{' '}
+          <span data-testid="books-to-save">needs {bench} books</span>
         </span>
-        <span className="text-slate-600">|</span>
-        <span className="text-slate-300">
-          Meld <b className="text-cyan-300">{meldTotal}</b>
+        <span className="text-concrete-300">
+          bid {s.bid}, meld {meldTotal}
         </span>
-        <span className="text-slate-600">|</span>
-        <span className="text-slate-300">
-          Books to Make <b className="text-emerald-300">{needed}</b>
-        </span>
-        <span className="text-slate-600">|</span>
-        <span
-          data-testid="books-to-save"
-          className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-200 font-bold"
-        >
-          Books to Save: {bench}
+        <span data-testid="bidder-books-won" className="font-bold text-cash-300">
+          {won} of {bench}
         </span>
       </div>
-      <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-        <div
-          className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <div data-testid="bidder-books-won" className="text-[10px] font-mono-stat text-slate-400">
-        {SEAT_LABEL[s.bidWinner]} Books Won: {won} / {bench}
+      <div className="w-full h-2 rounded-full bg-concrete-700 overflow-hidden">
+        <div className="h-full w-full origin-left bg-cash-400 transition-transform duration-300" style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
     </div>
   );
@@ -923,27 +883,27 @@ export function DiscardHUD({ state }) {
   const losers = potentialLosers(kept, s.trump);
   const room = laydownRoom(booksToSave) - LAYDOWN_MARGIN;
   const layOk = losers <= room;
-  const layCls = layOk ? 'border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-200' : 'border-slate-600 text-slate-400';
+  const layCls = layOk ? 'border-rust-400/70 bg-rust-500/15 text-rust-200' : 'border-concrete-600 text-concrete-400';
   // Mobile: a single slim strip directly under the header (seats sit below it).
   if (mobile) {
     return (
       <div
         data-testid="discard-hud"
-        className={`fixed top-12 inset-x-0 z-30 h-8 flex items-center justify-center gap-2 text-[10px] font-mono-stat border-b ${
-          boardWarn ? 'red-flash text-rose-100 border-rose-500/60' : 'bg-slate-950/80 backdrop-blur border-white/10 text-slate-300'
+        className={`fixed top-12 inset-x-0 z-30 h-8 flex items-center justify-center gap-2 text-[11px] font-mono-stat border-b ${
+          boardWarn ? 'red-flash text-brick-100 border-brick-500/60' : 'bg-concrete-950/80 backdrop-blur border-white/10 text-concrete-300'
         }`}
       >
         {boardWarn ? (
-          <span data-testid="board-set-warning" className="font-display font-black flex items-center gap-1"><AlertTriangle size={12} /> BOARD SET WARNING (&gt;50)</span>
+          <span data-testid="board-set-warning" className="font-display font-extrabold text-lg flex items-center gap-1"><AlertTriangle size={12} /> Board set warning (&gt;50)</span>
         ) : (
           <>
-            <span>Bid <b className="text-yellow-300">{s.bid}</b></span>
-            <span className="text-slate-600">·</span>
-            <span>Meld <b data-testid="discard-active-meld" className="text-cyan-300">{activeMeld}</b></span>
-            <span className="text-slate-600">·</span>
-            <span>Need <b data-testid="discard-books-needed" className="text-emerald-300">{booksNeeded}</b></span>
-            <span className="text-slate-600">·</span>
-            <span data-testid="discard-books-to-save" className={`px-1.5 rounded border font-bold ${safetyFloor ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200' : 'border-slate-600 text-slate-200'}`}>
+            <span>Bid <b className="text-gold-300">{s.bid}</b></span>
+            <span className="text-concrete-600">·</span>
+            <span>Meld <b data-testid="discard-active-meld" className="text-gold-300">{activeMeld}</b></span>
+            <span className="text-concrete-600">·</span>
+            <span>Need <b data-testid="discard-books-needed" className="text-cash-300">{booksNeeded}</b></span>
+            <span className="text-concrete-600">·</span>
+            <span data-testid="discard-books-to-save" className={`px-1.5 rounded border font-bold ${safetyFloor ? 'border-cash-400/70 bg-cash-500/15 text-cash-200' : 'border-concrete-600 text-concrete-200'}`}>
               Save {booksToSave}{safetyFloor ? ' ✓' : ''}
             </span>
             <span data-testid="discard-losers" title="Potential losers vs Lay-Down room" className={`px-1.5 rounded border font-bold ${layCls}`}>
@@ -961,25 +921,25 @@ export function DiscardHUD({ state }) {
       className="fixed top-[68px] left-1/2 -translate-x-1/2 z-30 glass rounded-xl px-4 py-2.5 flex flex-col items-center gap-2 w-[min(94vw,680px)]"
     >
       <div className="flex items-center gap-2 sm:gap-3 text-[11px] font-mono-stat flex-wrap justify-center">
-        <span className="text-slate-300">
-          Bid <b className="text-yellow-300">{s.bid}</b>
+        <span className="text-concrete-300">
+          Bid <b className="text-gold-300">{s.bid}</b>
         </span>
-        <span className="text-slate-600">|</span>
-        <span className="text-slate-300">
-          Active Meld <b data-testid="discard-active-meld" className="text-cyan-300">{activeMeld}</b>
+        <span className="text-concrete-600">|</span>
+        <span className="text-concrete-300">
+          Active Meld <b data-testid="discard-active-meld" className="text-gold-300">{activeMeld}</b>
         </span>
-        <span className="text-slate-600">|</span>
-        <span className="text-slate-300">
-          Books Needed <b data-testid="discard-books-needed" className="text-emerald-300">{booksNeeded}</b>
+        <span className="text-concrete-600">|</span>
+        <span className="text-concrete-300">
+          Books Needed <b data-testid="discard-books-needed" className="text-cash-300">{booksNeeded}</b>
         </span>
-        <span className="text-slate-600">|</span>
+        <span className="text-concrete-600">|</span>
         <span
           data-testid="discard-books-to-save"
-          className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-200 font-bold"
+          className="px-2 py-0.5 rounded bg-cash-500/15 border border-cash-500/50 text-cash-200 font-bold"
         >
           Books to Save: {booksToSave}
         </span>
-        <span className="text-slate-600">|</span>
+        <span className="text-concrete-600">|</span>
         <span
           data-testid="discard-losers"
           title="Potential losers (off-trump Q/J = 2, 10/K = 3) vs Lay-Down room (50 − bench − 4)"
@@ -991,14 +951,14 @@ export function DiscardHUD({ state }) {
       {boardWarn ? (
         <div
           data-testid="board-set-warning"
-          className="red-flash w-full text-center px-3 py-1.5 rounded-lg border text-xs font-display font-black text-rose-100 flex items-center justify-center gap-1.5"
+          className="red-flash w-full text-center px-3 py-1.5 rounded-lg border text-base font-display font-extrabold text-brick-100 flex items-center justify-center gap-1.5"
         >
-          <AlertTriangle size={14} /> BOARD SET WARNING (&gt;50 Books Required)
+          <AlertTriangle size={14} /> Board set warning (&gt;50 Books Required)
         </div>
       ) : safetyFloor ? (
         <div
           data-testid="safety-floor-badge"
-          className="w-full text-center px-3 py-1 rounded-lg border border-emerald-400/70 bg-emerald-500/15 text-xs font-bold text-emerald-200"
+          className="w-full text-center px-3 py-1 rounded-lg border border-cash-400/70 bg-cash-500/15 text-xs font-bold text-cash-200"
         >
           Max Safety Floor ({floor} Books to Save) — surplus meld can be buried safely
         </div>
@@ -1018,7 +978,7 @@ export function DealAnimation({ state }) {
   };
   return (
     <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center" data-testid="deal-animation">
-      <div className="text-[10px] font-sub uppercase tracking-widest text-cyan-300/70 absolute top-24">Dealing…</div>
+      <div className="text-[11px] font-sub text-gold-300/70 absolute top-24">Dealing…</div>
       {s.packets.map((p, i) => {
         const t = targets[p.seat] || targets.K;
         return (
@@ -1058,12 +1018,6 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
           : 'top-16 bottom-28 justify-center'
       }`}
     >
-      <img
-        src="/assets/get2-logo_bal_blk.png"
-        alt=""
-        data-testid="table-watermark"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-15 mix-blend-luminosity pointer-events-none w-96 max-w-full z-0"
-      />
       <Seat state={state} seat="W" corner={compact ? 'top-9 left-1' : 'top-2 left-2 sm:top-4 sm:left-6'} reaction={reactions.W} taunt={taunt} onTauntDone={onTauntDone} />
       <Seat state={state} seat="E" corner={compact ? 'top-9 right-1' : 'top-2 right-2 sm:top-4 sm:right-6'} reaction={reactions.E} taunt={taunt} onTauntDone={onTauntDone} />
       <CenterArea state={state} />
@@ -1076,36 +1030,36 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
               className="absolute -inset-24 gold-rays pointer-events-none opacity-70"
               style={{
                 background:
-                  'conic-gradient(from 0deg, transparent 0deg, rgba(255,199,0,0.16) 12deg, transparent 24deg, transparent 36deg, rgba(255,199,0,0.16) 48deg, transparent 60deg, transparent 72deg, rgba(255,199,0,0.16) 84deg, transparent 96deg)',
+                  'conic-gradient(from 0deg, transparent 0deg, rgb(var(--gold-400) / 0.16) 12deg, transparent 24deg, transparent 36deg, rgb(var(--gold-400) / 0.16) 48deg, transparent 60deg, transparent 72deg, rgb(var(--gold-400) / 0.16) 84deg, transparent 96deg)',
               }}
             />
-            <div className="relative px-8 py-5 rounded-2xl border-4 border-amber-400 bg-black/85 shadow-[0_0_60px_rgba(255,199,0,0.65)] text-center">
-              <div className="gta-title text-2xl sm:text-4xl leading-none">
+            <div className="relative px-8 py-5 rounded-2xl border-4 border-gold-400 bg-concrete-950 text-center">
+              <div className="gta-title text-4xl sm:text-6xl">
                 {spotlight.seat === 'P'
-                  ? 'YOU TOOK THE CONTRACT'
-                  : `${SEAT_LABEL[spotlight.seat].toUpperCase()} TOOK THE CONTRACT`}
+                  ? 'You took the contract'
+                  : `${SEAT_LABEL[spotlight.seat]} took the contract`}
               </div>
-              <div className="font-display font-black text-amber-300 text-lg sm:text-2xl mt-1">
-                AT {spotlight.bid}
+              <div className="font-display font-extrabold text-gold-300 text-lg sm:text-2xl mt-1">
+                at {spotlight.bid}
               </div>
             </div>
           </div>
         </div>
       )}
       {s.phase !== 'config' && !isMobile && (
-        <div className={`absolute bottom-2 left-2 sm:left-6 flex items-center gap-2 z-40 ${landscape ? 'scale-[0.8] origin-bottom-left' : ''}`}>
+        <div className={`absolute bottom-2 lg:bottom-[76px] left-2 sm:left-6 flex items-center gap-2 z-40 ${landscape ? 'scale-[0.8] origin-bottom-left' : ''}`}>
           <div
-            className={`relative glass rounded-2xl pl-2 pr-3 py-2 flex items-center gap-2.5 transition-all duration-200 ${
-              pTurn ? 'ring-4 ring-cyan-400 neon-cyan' : pBidder ? 'ring-2 ring-yellow-400/70' : ''
+            className={`relative glass rounded-2xl pl-2 pr-3 py-2 flex items-center gap-2.5 transition duration-200 ${
+              pTurn ? 'ring-[3px] ring-gold-400' : pBidder ? 'ring-2 ring-rust-400' : ''
             }`}
           >
             <ReactionBadge reaction={reactions.P} testid="reaction-P" className="-top-3 left-6" />
             <div
-              className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-[3px] bg-slate-900 flex items-center justify-center font-display font-black text-xl ${
-                pTurn ? 'border-cyan-300' : pBidder ? 'border-yellow-400/80' : 'border-cyan-400/50'
+              className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-[3px] bg-concrete-900 flex items-center justify-center font-display font-extrabold text-xl ${
+                pTurn ? 'border-gold-300' : pBidder ? 'border-rust-400' : 'border-concrete-600'
               }`}
             >
-              <span className="absolute inset-0 flex items-center justify-center text-slate-500 select-none pointer-events-none">{SEAT_LABEL.P}</span>
+              <span className="absolute inset-0 flex items-center justify-center text-concrete-500 select-none pointer-events-none">{SEAT_LABEL.P}</span>
               <img
                 src={SEAT_AVATAR.P}
                 alt={SEAT_LABEL.P}
@@ -1116,22 +1070,19 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
                 }}
               />
               {pTurn && (
-                <div className="absolute inset-0 rounded-xl ring-4 ring-inset ring-cyan-400/50 animate-pulse pointer-events-none" />
+                <div className="absolute inset-0 rounded-xl ring-4 ring-inset ring-gold-400/40 animate-pulse pointer-events-none" />
               )}
               {pBidder && (
-                <div className="absolute top-0.5 right-0.5 bg-yellow-400 text-black text-[8px] font-black px-1 rounded-full shadow">
-                  BID
+                <div className="absolute top-0.5 right-0.5 bg-rust-400 text-concrete-950 text-[11px] font-black px-1 rounded-full shadow">
+                  Bid
                 </div>
               )}
             </div>
-            <div data-testid="seat-books-P" className="text-[11px] font-mono-stat text-cyan-300 leading-tight">
-              <div className="text-slate-100 font-display font-black text-sm">{SEAT_LABEL.P}</div>
-              <div className="flex items-center gap-1 text-emerald-300" title={CANTEEN_TIP} data-testid="bankroll-pill-P">
-                <Coins size={10} className="text-yellow-400" />
+            <div data-testid="seat-books-P" className="text-[11px] font-mono-stat text-gold-300 leading-tight">
+              <div className="text-concrete-100 font-display font-extrabold text-xl">{SEAT_LABEL.P}</div>
+              <div className="flex items-center gap-1 text-cash-300" title={CANTEEN_TIP} data-testid="bankroll-pill-P">
+                <Coins size={10} className="text-gold-400" />
                 {money(s.bankrolls.P)}
-              </div>
-              <div data-testid="canteen-tip" className="text-[8px] font-sub text-slate-400/90 leading-none mt-0.5 whitespace-nowrap">
-                {CANTEEN_TIP}
               </div>
               {showBooks && (
                 <div>
@@ -1142,7 +1093,7 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
               {s.dealer === 'P' && (
                 <div
                   data-testid="dealer-chip-P"
-                  className="mt-0.5 inline-block text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-200"
+                  className="mt-0.5 inline-block text-[11px] font-black px-1.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-200"
                 >
                   Dealer
                 </div>
@@ -1152,7 +1103,7 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
           {(s.defenderAces.P === 'single' || s.defenderAces.P === 'double') && (
             <div
               data-testid="aces-badge-P"
-              className="glass rounded-lg px-2 py-1.5 text-[10px] font-bold text-yellow-200 border border-yellow-400/70 flex items-center gap-1 shadow-[0_0_12px_rgba(255,199,0,0.6)]"
+              className="glass rounded-lg px-2 py-1.5 text-[11px] font-bold text-gold-200 border border-gold-400/70 flex items-center gap-1"
             >
               <Sparkles size={11} /> {s.defenderAces.P === 'double' ? '1000 Aces!' : 'Aces Declared'}
             </div>
@@ -1161,7 +1112,7 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
             <button
               data-testid="book-history-btn"
               onClick={onOpenHistory}
-              className="glass rounded-lg px-2.5 py-1.5 text-[11px] font-sub text-slate-300 hover:text-cyan-300 flex items-center gap-1 border border-slate-700 hover:border-cyan-500/50"
+              className="glass rounded-lg px-2.5 py-1.5 text-[11px] font-sub text-concrete-300 hover:text-gold-300 flex items-center gap-1 border border-concrete-700 hover:border-gold-500/50"
             >
               <History size={13} /> Book History
             </button>
@@ -1171,18 +1122,18 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
       {s.phase !== 'config' && isMobile && (
         <div
           data-testid="mobile-g2-bar"
-          className={`fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-2 px-3 py-2 border-t backdrop-blur-md bg-slate-950/85 pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${
-            pActiveBidder ? 'border-cyan-400 bid-glow' : pTurn ? 'border-cyan-400/80 shadow-[0_-2px_16px_rgba(34,211,238,0.35)]' : pBidder ? 'border-yellow-400/70' : 'border-slate-700/70'
+          className={`fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-2 px-3 py-2 border-t backdrop-blur-md bg-concrete-950/85 pb-[env(safe-area-inset-bottom)] transition duration-200 ${
+            pActiveBidder ? 'border-gold-400 bid-glow' : pTurn ? 'border-rust-400' : pBidder ? 'border-rust-400' : 'border-concrete-700/70'
           }`}
         >
           <div className="relative flex items-center gap-2 min-w-0">
             <ReactionBadge reaction={reactions.P} testid="reaction-P" className="-top-5 left-4" />
             <div
-              className={`relative w-8 h-8 rounded-full overflow-hidden border-2 bg-slate-900 flex items-center justify-center font-display font-black text-[10px] shrink-0 ${
-                pTurn ? 'border-cyan-300' : pBidder ? 'border-yellow-400/80' : 'border-cyan-400/50'
+              className={`relative w-8 h-8 rounded-full overflow-hidden border-2 bg-concrete-900 flex items-center justify-center font-display font-extrabold text-[11px] shrink-0 ${
+                pTurn ? 'border-gold-300' : pBidder ? 'border-rust-400' : 'border-concrete-600'
               }`}
             >
-              <span className="absolute inset-0 flex items-center justify-center text-slate-500 select-none pointer-events-none">{SEAT_LABEL.P}</span>
+              <span className="absolute inset-0 flex items-center justify-center text-concrete-500 select-none pointer-events-none">{SEAT_LABEL.P}</span>
               <img
                 src={SEAT_AVATAR.P}
                 alt={SEAT_LABEL.P}
@@ -1193,31 +1144,31 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
                 }}
               />
             </div>
-            <span className="text-[13px] font-display font-black text-slate-100 shrink-0">{SEAT_LABEL.P}</span>
+            <span className="text-xl font-display font-extrabold text-concrete-100 shrink-0">{SEAT_LABEL.P}</span>
             {pBidder && (
-              <span className="bg-yellow-400 text-black text-[8px] font-black px-1 rounded-full shrink-0">BID</span>
+              <span className="bg-rust-400 text-concrete-950 text-[11px] font-black px-1 rounded-full shrink-0">Bid</span>
             )}
             {s.dealer === 'P' && (
               <span
                 data-testid="dealer-chip-P"
-                className="text-[8px] font-black uppercase tracking-wide px-1 py-0.5 rounded-full bg-yellow-500/20 border border-yellow-400/60 text-yellow-200 shrink-0"
+                className="text-[11px] font-black px-1 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-200 shrink-0"
               >
                 D
               </span>
             )}
             {(s.defenderAces.P === 'single' || s.defenderAces.P === 'double') && (
-              <span data-testid="aces-badge-P" className="text-yellow-200 flex items-center shrink-0" title={s.defenderAces.P === 'double' ? '1000 Aces!' : 'Aces Declared'}>
+              <span data-testid="aces-badge-P" className="text-gold-200 flex items-center shrink-0" title={s.defenderAces.P === 'double' ? '1000 Aces!' : 'Aces Declared'}>
                 <Sparkles size={13} />
               </span>
             )}
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <span data-testid="seat-books-P" title={CANTEEN_TIP} className="text-[13px] font-mono-stat text-emerald-300 flex items-center gap-1">
-              <Coins size={11} className="text-yellow-400" />
+            <span data-testid="seat-books-P" title={CANTEEN_TIP} className="text-[13px] font-mono-stat text-cash-300 flex items-center gap-1">
+              <Coins size={11} className="text-gold-400" />
               {money(s.bankrolls.P)}
             </span>
             {showBooks && (
-              <span className="text-[12px] font-mono-stat text-cyan-300 whitespace-nowrap">
+              <span className="text-[12px] font-mono-stat text-gold-300 whitespace-nowrap">
                 Bk {seatBooks(s, 'P')}
                 {pBidder ? `/${bench}` : ''}
               </span>
@@ -1226,7 +1177,7 @@ export function Table({ state, onOpenHistory, taunt, onTauntDone }) {
               <button
                 data-testid="book-history-btn"
                 onClick={onOpenHistory}
-                className="glass rounded-full p-1.5 text-slate-300 hover:text-cyan-300 border border-slate-700 hover:border-cyan-500/50"
+                className="glass rounded-full p-1.5 text-concrete-300 hover:text-gold-300 border border-concrete-700 hover:border-gold-500/50"
                 aria-label="Book History"
               >
                 <History size={15} />

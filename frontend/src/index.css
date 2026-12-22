@@ -1,61 +1,118 @@
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --felt-0: #04080b;
-  --felt-1: #081118;
-  --felt-2: #0f1e29;
-  --cyan: #00f0ff;
-  --gold: #ffc700;
-  --magenta: #ff007a;
-  --alert: #ff2a6d;
+  /* Concrete: the yard table, from lit slab to shadow. */
+  --concrete-50: 246 240 228;
+  --concrete-100: 235 227 211;
+  --concrete-200: 216 205 185;
+  --concrete-300: 189 176 154;
+  --concrete-400: 160 148 131;
+  --concrete-500: 134 122 106;
+  --concrete-600: 90 82 72;
+  --concrete-700: 66 59 51;
+  --concrete-800: 44 39 34;
+  --concrete-900: 30 26 22;
+  --concrete-950: 19 16 13;
+  /* Gold: the title lettering. Actions, turns and trump. */
+  --gold-100: 253 241 208;
+  --gold-200: 249 224 160;
+  --gold-300: 243 202 110;
+  --gold-400: 238 183 72;
+  --gold-500: 229 160 47;
+  --gold-600: 192 127 31;
+  --gold-700: 143 93 24;
+  --gold-950: 43 28 8;
+  /* Rust: raised stakes. */
+  --rust-100: 251 220 200;
+  --rust-200: 245 189 154;
+  --rust-300: 238 152 102;
+  --rust-400: 227 122 67;
+  --rust-500: 207 95 42;
+  --rust-600: 181 75 28;
+  --rust-950: 42 17 7;
+  /* Brick: getting set, reneges. */
+  --brick-100: 249 213 205;
+  --brick-200: 241 176 164;
+  --brick-300: 233 135 120;
+  --brick-400: 220 99 83;
+  --brick-500: 196 68 53;
+  --brick-600: 169 50 38;
+  --brick-700: 138 38 28;
+  --brick-950: 42 13 9;
+  /* Cash: money won and contracts made. */
+  --cash-100: 224 236 200;
+  --cash-200: 201 221 162;
+  --cash-300: 176 204 124;
+  --cash-400: 148 182 91;
+  --cash-500: 119 154 66;
+  --cash-600: 79 122 44;
+  --cash-950: 22 31 12;
+  /* Four-colour deck, as printed on the card faces. */
+  --suit-s: 26 22 19;
+  --suit-h: 196 22 28;
+  --suit-d: 214 108 8;
+  --suit-c: 42 118 54;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --radius: 6px;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--felt-0);
-  color: #e2e8f0;
-  overflow-x: hidden;
+  background: rgb(var(--concrete-950));
+  color: rgb(var(--concrete-100));
 }
 
-.font-display { font-family: 'Unbounded', sans-serif; }
-.font-sub { font-family: 'Outfit', sans-serif; }
-.font-mono-stat { font-family: 'JetBrains Mono', monospace; }
+.font-display { font-family: var(--font-display); letter-spacing: 0.005em; }
+.font-sub { font-family: var(--font-body); }
+.font-mono-stat { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 
-.felt-bg {
-  background:
-    radial-gradient(ellipse at 50% 35%, #123243 0%, #0c1c27 45%, #060d13 78%, #04080b 100%);
-  position: relative;
-}
-.felt-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 4px 4px;
-  pointer-events: none;
+:focus-visible {
+  outline: 3px solid rgb(var(--gold-300));
+  outline-offset: 2px;
 }
 
+/* Panels over the table: a solid slab, not frosted glass. */
 .glass {
-  background: rgba(12, 22, 33, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  background: rgb(var(--concrete-900) / 0.94);
+  border: 1px solid rgb(var(--concrete-600) / 0.6);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
 }
 
-.neon-cyan { box-shadow: 0 0 18px rgba(0, 240, 255, 0.35); }
-.neon-gold { box-shadow: 0 0 22px rgba(255, 199, 0, 0.55); }
+.title-fade {
+  background: linear-gradient(180deg, transparent 55%, rgb(var(--concrete-950)) 100%);
+}
+@media (min-width: 768px) {
+  .title-fade { background: linear-gradient(180deg, transparent 46%, rgb(var(--concrete-950) / 0.9) 64%, rgb(var(--concrete-950)) 80%); }
+}
+@keyframes titleDrift {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+.title-drift { animation: titleDrift 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 20%; }
+
+/* A played card gets busted down on the concrete. */
+@keyframes slam {
+  0% { opacity: 0; transform: translateY(-46px) scale(1.7) rotate(-7deg); }
+  55% { opacity: 1; transform: translateY(0) scale(0.95) rotate(1deg); }
+  75% { transform: scale(1.04) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.slam { animation: slam 0.3s cubic-bezier(0.3, 0, 0.2, 1) both; }
 
 @keyframes goldPulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(255, 199, 0, 0.5); }
-  50% { box-shadow: 0 0 26px rgba(255, 199, 0, 0.95); }
+  0%, 100% { box-shadow: 0 0 8px rgb(var(--gold-400) / 0.5); }
+  50% { box-shadow: 0 0 26px rgb(var(--gold-400) / 0.95); }
 }
 .gold-pulse { animation: goldPulse 1.4s ease-in-out infinite; }
 /* Sideways phone (short landscape): dock action panels under the compact seats and keep the
@@ -67,8 +124,8 @@ body {
 /* Chain-link fence watermark (Dedication modal accent). */
 .chain-link {
   background-image:
-    repeating-linear-gradient(45deg, rgba(251,191,36,0.9) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(-45deg, rgba(251,191,36,0.9) 0 1px, transparent 1px 22px);
+    repeating-linear-gradient(45deg, rgb(var(--gold-400) / 0.9) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgb(var(--gold-400) / 0.9) 0 1px, transparent 1px 22px);
   mask-image: radial-gradient(ellipse at 70% 20%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 70% 20%, #000 0%, transparent 70%);
 }
@@ -130,43 +187,19 @@ body {
 .card-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
 
 ::-webkit-scrollbar { height: 8px; width: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--concrete-600)); border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @layer base {
-  * { border-color: rgba(255, 255, 255, 0.08); }
+  * { border-color: rgb(var(--concrete-100) / 0.1); }
 }
 
-/* GTA San Andreas style title */
+/* Big shout lettering, in the title art's gold. */
 .gta-title {
-  font-family: 'Unbounded', sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  background: linear-gradient(180deg, #ffe259 0%, #ffb814 42%, #ff8a00 78%, #f76b1c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 2.5px #0a0a0a;
-  paint-order: stroke fill;
-  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(255, 150, 0, 0.35));
-  text-transform: uppercase;
-  line-height: 0.92;
-}
-.gta-panel {
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 3px solid rgba(255, 184, 20, 0.55);
-  box-shadow: 0 0 0 2px rgba(0,0,0,0.9), 0 22px 60px rgba(0, 0, 0, 0.7), inset 0 0 60px rgba(255, 138, 0, 0.06);
-  position: relative;
-}
-.gta-panel::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: rgb(var(--gold-300));
+  line-height: 0.95;
 }
 
 @keyframes reactPop {
@@ -201,12 +234,12 @@ body {
 /* Active-bidder pulsing glow — kept highly visible on mobile HUDs. */
 @keyframes bidGlow {
   0%, 100% {
-    box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.7), 0 0 14px 2px rgba(0, 240, 255, 0.5);
-    border-color: rgba(0, 240, 255, 0.9);
+    box-shadow: 0 0 0 2px rgb(var(--gold-400) / 0.7), 0 0 14px 2px rgb(var(--gold-400) / 0.5);
+    border-color: rgb(var(--gold-400) / 0.9);
   }
   50% {
-    box-shadow: 0 0 0 3px rgba(0, 240, 255, 1), 0 0 28px 7px rgba(0, 240, 255, 0.85);
-    border-color: rgba(125, 240, 255, 1);
+    box-shadow: 0 0 0 3px rgb(var(--gold-400) / 1), 0 0 28px 7px rgb(var(--gold-400) / 0.85);
+    border-color: rgb(var(--gold-200));
   }
 }
 .bid-glow { animation: bidGlow 1s ease-in-out infinite; }
@@ -216,3 +249,13 @@ body {
   to { opacity: 1; }
 }
 .tutorial-pop { animation: tutorialPop 0.25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

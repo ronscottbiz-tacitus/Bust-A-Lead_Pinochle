@@ -198,19 +198,19 @@ export function CutsceneOverlay({ cutscene, onDone, muted = false }) {
       </video>
       <div
         data-testid="cutscene-banner"
-        className="absolute top-8 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-black/70 border border-amber-500/50 text-amber-300 text-sm sm:text-base font-display font-black tracking-wide backdrop-blur text-center max-w-[92vw]"
+        className="absolute top-8 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-black/70 border border-gold-500/50 text-gold-300 text-sm sm:text-base font-display font-extrabold backdrop-blur text-center max-w-[92vw]"
       >
         {cutscene?.data?.banner || BANNER[key] || ''}
       </div>
       {replay && (
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none" data-testid="renege-replay">
-          <div className="text-rose-400 font-display font-black text-xs sm:text-sm uppercase tracking-[0.3em] mb-3 animate-pulse">▶ Instant Replay</div>
+          <div className="text-brick-400 font-display font-extrabold text-base sm:text-sm mb-3 animate-pulse">▶ Instant Replay</div>
           <div className="renege-replay">
             <div className="renege-ring rounded-xl">
               <Card card={cutscene.data.card} size="lg" />
             </div>
           </div>
-          <div className="mt-5 px-5 py-2 rounded-full bg-rose-950/80 border-2 border-rose-500/70 text-rose-200 font-display font-black text-sm sm:text-lg uppercase tracking-wide text-center max-w-[92vw]">
+          <div className="mt-5 px-5 py-2 rounded-full bg-brick-950/80 border-2 border-brick-500/70 text-brick-200 font-display font-extrabold text-sm sm:text-lg text-center max-w-[92vw]">
             {cutscene.data.reason || 'Illegal Card'}
           </div>
         </div>
@@ -221,7 +221,7 @@ export function CutsceneOverlay({ cutscene, onDone, muted = false }) {
           e.stopPropagation();
           finish();
         }}
-        className="absolute bottom-6 right-6 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-display font-bold tracking-wide flex items-center gap-2 backdrop-blur transition-colors active:scale-95"
+        className="absolute bottom-6 right-6 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-display font-bold flex items-center gap-2 backdrop-blur transition-colors active:scale-95"
       >
         Skip <SkipForward size={16} />
       </button>
@@ -321,33 +321,12 @@ export function TauntOverlay({ taunt, seats = ['P'], onDone }) {
         onStalled={() => {
           if (!startedRef.current) finish();
         }}
-        className="w-[62vw] max-w-md h-auto max-h-[60vh] object-contain drop-shadow-[0_10px_40px_rgba(0,0,0,0.8)]"
+        className="w-[62vw] max-w-md h-auto max-h-[60vh] object-contain"
       >
         {sourcesFor(active).map((s) => (
           <source key={s.src} src={s.src} type={s.type} />
         ))}
       </video>
     </div>
-  );
-}
-
-// Looping, muted title video behind the config / splash screen.
-export function TitleVideo() {
-  const [ok, setOk] = useState(true);
-  if (!ok) return null;
-  return (
-    <video
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      onError={() => setOk(false)}
-      data-testid="title-cutscene"
-      className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-60"
-    >
-      <source src="/assets/cutscenes/cutscene_title_loop.webm" type="video/webm" />
-      <source src="/assets/cutscenes/cutscene_title_loop.mp4" type="video/mp4" />
-    </video>
   );
 }

@@ -3,13 +3,12 @@ import { acesAround, computeMeld } from '../game/meld';
 import { saveTarget, potentialLosers, laydownRoom, LAYDOWN_MARGIN } from '../game/scoring';
 import { Gavel, X, Check, Eye, EyeOff, Flag, Zap, LayoutGrid, Sparkles } from 'lucide-react';
 
-const Btn = ({ children, onClick, disabled, tone = 'cyan', testid, className = '', title }) => {
+const Btn = ({ children, onClick, disabled, tone = 'plain', testid, className = '', title }) => {
   const tones = {
-    cyan: 'bg-cyan-500/15 border-cyan-400/60 text-cyan-200 hover:bg-cyan-500/25',
-    gold: 'bg-yellow-500/15 border-yellow-400/60 text-yellow-200 hover:bg-yellow-500/25',
-    red: 'bg-rose-500/15 border-rose-400/60 text-rose-200 hover:bg-rose-500/25',
-    fuchsia: 'bg-fuchsia-500/15 border-fuchsia-400/60 text-fuchsia-200 hover:bg-fuchsia-500/25',
-    slate: 'bg-slate-700/40 border-slate-600 text-slate-300 hover:bg-slate-700/60',
+    gold: 'bg-gold-500 border-gold-500 text-concrete-950 hover:bg-gold-400',
+    red: 'bg-concrete-800 border-brick-500 text-brick-200 hover:bg-brick-950',
+    raise: 'bg-rust-600 border-rust-500 text-concrete-50 hover:bg-rust-500',
+    plain: 'bg-concrete-800 border-concrete-600 text-concrete-100 hover:bg-concrete-700',
   };
   return (
     <button
@@ -17,7 +16,7 @@ const Btn = ({ children, onClick, disabled, tone = 'cyan', testid, className = '
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className={`px-3 py-2 md:px-4 rounded-xl border font-sub font-semibold text-xs md:text-sm min-h-[40px] transition-all flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 ${tones[tone]} ${className}`}
+      className={`px-2.5 py-2 md:px-4 rounded-xl border font-sub font-semibold text-sm md:text-base min-h-[44px] transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 ${tones[tone]} ${className}`}
     >
       {children}
     </button>
@@ -28,18 +27,18 @@ const Btn = ({ children, onClick, disabled, tone = 'cyan', testid, className = '
 // felt so it never covers an avatar or the hand. Tablet/desktop keep their placements.
 // Centering uses a full-width flex rail (not translate-x) because the float-up keyframe
 // animation owns `transform` and would otherwise cancel the horizontal centering.
-const MOBILE_DOCK = 'fixed inset-x-0 top-[136px]';
+const MOBILE_DOCK = 'fixed inset-x-0 top-[146px]';
 const WRAP_POS = {
   bottom: `${MOBILE_DOCK} md:top-auto md:bottom-48`,
   center: `${MOBILE_DOCK} md:top-[40%] md:-translate-y-1/2`,
   upper: `${MOBILE_DOCK} md:top-[15%]`,
-  banner: `${MOBILE_DOCK} md:top-28`,
+  banner: `${MOBILE_DOCK} md:top-[140px]`,
 };
 
 const Wrap = ({ children, hint, pos = 'bottom' }) => (
   <div className={`${WRAP_POS[pos]} action-rail z-40 flex justify-center pointer-events-none px-2`} data-testid="action-bar">
-    <div className="float-up pointer-events-auto glass rounded-2xl px-3 py-2.5 md:px-4 md:py-3 flex flex-col items-center gap-2 neon-cyan max-w-full">
-      {hint && <div className="text-[10px] md:text-[11px] font-sub uppercase tracking-widest text-cyan-300/80 text-center">{hint}</div>}
+    <div className="float-up pointer-events-auto glass rounded-2xl px-3 py-2.5 md:px-4 md:py-3 flex flex-col items-center gap-2 max-w-full">
+      {hint && <div className="text-sm font-sub font-medium text-concrete-100 text-center">{hint}</div>}
       <div className="flex flex-wrap items-center justify-center gap-2">{children}</div>
     </div>
   </div>
@@ -53,11 +52,11 @@ export function ActionBar({ state, act }) {
   if (s.phase === 'auction' && s.currentBidder === 'P') {
     const nextVal = s.bid == null ? s.settings.bidBase : s.bid + 5;
     return (
-      <Wrap pos="center" hint={`Auction · current high ${s.bid == null ? '—' : '$' + s.bid}`}>
+      <Wrap pos="center" hint={`Auction, high bid ${s.bid == null ? '—' : '$' + s.bid}`}>
         <Btn testid="bid-btn" tone="gold" onClick={() => act({ type: 'PLACE_BID', seat: 'P' })}>
           <Gavel size={16} /> Bid ${nextVal}
         </Btn>
-        <Btn testid="pass-btn" tone="slate" onClick={() => act({ type: 'PASS', seat: 'P' })}>
+        <Btn testid="pass-btn" tone="plain" onClick={() => act({ type: 'PASS', seat: 'P' })}>
           <X size={16} /> Pass
         </Btn>
       </Wrap>
@@ -83,7 +82,7 @@ export function ActionBar({ state, act }) {
             <Btn
               key={suit}
               testid={`trump-${suit}`}
-              tone={suit === 'S' ? 'gold' : 'cyan'}
+              tone={suit === 'S' ? 'gold' : 'plain'}
               onClick={() => act({ type: 'DECLARE_TRUMP', suit })}
             >
               <span style={{ color: su.neon }} className="text-base">
@@ -108,21 +107,21 @@ export function ActionBar({ state, act }) {
     const room = laydownRoom(bench) - LAYDOWN_MARGIN;
     const canLaydown = losers <= room;
     return (
-      <Wrap pos="upper" hint={`Bury exactly 5 cards · selected ${count}/5`}>
-        <Btn testid="expose-kitty-btn" tone="slate" onClick={() => act({ type: 'TOGGLE_EXPOSE' })}>
+      <Wrap pos="upper" hint={`Bury exactly 5 cards, ${count} picked`}>
+        <Btn testid="expose-kitty-btn" tone="plain" onClick={() => act({ type: 'TOGGLE_EXPOSE' })}>
           {s.kittyExposed ? <EyeOff size={16} /> : <Eye size={16} />}
-          {s.kittyExposed ? 'Hide Kitty' : 'Expose Kitty'}
+          {s.kittyExposed ? 'Hide kitty' : 'Show kitty'}
         </Btn>
         <Btn
           testid="going-double-btn"
-          tone={s.goingDouble ? 'fuchsia' : 'slate'}
+          tone={s.goingDouble ? 'raise' : 'plain'}
           onClick={() => act({ type: 'TOGGLE_GOING_DOUBLE' })}
         >
-          <Zap size={16} /> Going Double {s.goingDouble ? '✓' : ''}
+          <Zap size={16} /> Go double {s.goingDouble ? '✓' : ''}
         </Btn>
         <Btn
           testid="laydown-btn"
-          tone={s.laydown && canLaydown ? 'fuchsia' : 'slate'}
+          tone={s.laydown && canLaydown ? 'raise' : 'plain'}
           disabled={!canLaydown}
           title={canLaydown ? `Lay-Down is safe: ${losers} potential losers ≤ ${room} room` : `Not a Lay-Down hand: ${losers} potential losers > ${room} room`}
           onClick={() => act({ type: 'TOGGLE_LAYDOWN' })}
@@ -131,11 +130,11 @@ export function ActionBar({ state, act }) {
         </Btn>
         <Btn
           testid="confirm-discard-btn"
-          tone="cyan"
+          tone="gold"
           disabled={count !== 5}
           onClick={() => act({ type: 'CONFIRM_DISCARD' })}
         >
-          <Check size={16} /> Confirm & Play
+          <Check size={16} /> Bury and play
         </Btn>
         <Btn testid="concede-preplay-btn" tone="red" onClick={() => act({ type: 'CONCEDE_PREPLAY' })}>
           <Flag size={16} /> Concede
@@ -151,7 +150,7 @@ export function ActionBar({ state, act }) {
         <Btn testid="challenge-btn" tone="red" onClick={() => act({ type: 'LAYDOWN_RESPONSE', seat: 'P', challenge: true })}>
           <Zap size={16} /> Challenge (×2)
         </Btn>
-        <Btn testid="concede-laydown-btn" tone="slate" onClick={() => act({ type: 'LAYDOWN_RESPONSE', seat: 'P', challenge: false })}>
+        <Btn testid="concede-laydown-btn" tone="plain" onClick={() => act({ type: 'LAYDOWN_RESPONSE', seat: 'P', challenge: false })}>
           <Flag size={16} /> Concede
         </Btn>
       </Wrap>
@@ -162,7 +161,7 @@ export function ActionBar({ state, act }) {
   if (s.phase === 'play' && s.humanAcesPending) {
     const a = acesAround(s.hands.P);
     return (
-      <Wrap pos="banner" hint="You hold Aces Around — DECLARE before you bus' a lead, or it's a Hard Set!">
+      <Wrap pos="banner" hint="You hold Aces Around — declare before you bus' a lead, or it's a Hard Set!">
         <Btn testid="declare-aces-btn" tone="gold" onClick={() => act({ type: 'DECLARE_ACES', seat: 'P' })}>
           <Sparkles size={16} /> Declare {a?.type === 'double' ? '1000 Aces' : 'Aces Around'}
         </Btn>
@@ -175,9 +174,9 @@ export function ActionBar({ state, act }) {
     const pts = s.bidderAcesItem?.pts || 10;
     const soft = s.settings.difficulty !== 'hard';
     return (
-      <Wrap pos="banner" hint={soft ? 'Declare your Aces Around BEFORE leading an Ace — or forfeit the meld!' : undefined}>
+      <Wrap pos="banner" hint={soft ? 'Declare your Aces Around before leading an Ace — or forfeit the meld!' : undefined}>
         <Btn testid="declare-bidder-aces-btn" tone="gold" onClick={() => act({ type: 'DECLARE_BIDDER_ACES' })}>
-          <Sparkles size={16} /> DECLARE ACES ({pts} PTS)
+          <Sparkles size={16} /> Declare aces ({pts} pts)
         </Btn>
       </Wrap>
     );
@@ -194,15 +193,15 @@ export function ActionBar({ state, act }) {
     );
     if (hard) {
       return (
-        <Wrap pos="banner" hint="CONVICT MODE · no help — the yard is watching for reneges">
-          <span className="text-xs font-sub text-rose-300">Play any card · renege at your own risk</span>
+        <Wrap pos="banner" hint="No help in Convict. The yard is watching for reneges.">
+          <span className="text-xs font-sub text-brick-300">Play any card · renege at your own risk</span>
           {concedeBtn}
         </Wrap>
       );
     }
     return (
-      <Wrap pos="banner" hint={s.trick.length === 0 ? 'Your lead — pick any highlighted card' : 'Follow suit · head the book if able'}>
-        <span className="text-xs font-sub text-slate-400">Tap a glowing card to play</span>
+      <Wrap pos="banner" hint={s.trick.length === 0 ? 'Your lead. Bus\' any lit-up card' : 'Follow suit, and head the book if you can'}>
+        <span className="text-xs font-sub text-concrete-400">Tap a lit-up card to play</span>
         {concedeBtn}
       </Wrap>
     );
@@ -221,22 +220,22 @@ export function MeldBoard({ state }) {
       data-testid="meld-board"
       className="fixed left-2 top-20 z-30 glass rounded-xl p-3 w-44 hidden lg:block"
     >
-      <div className="text-[10px] font-sub uppercase tracking-widest text-cyan-300 mb-1">Your Meld</div>
+      <div className="text-[11px] font-sub text-gold-300 mb-1">Your Meld</div>
       {meld.items.length === 0 ? (
-        <div className="text-xs text-slate-500">No meld</div>
+        <div className="text-xs text-concrete-500">No meld</div>
       ) : (
         <ul className="space-y-1">
           {meld.items.map((it) => (
             <li key={it.name} className="flex justify-between text-[11px]">
-              <span className="text-slate-300">{it.name}</span>
-              <span className="font-mono-stat text-emerald-300">{it.pts}</span>
+              <span className="text-concrete-300">{it.name}</span>
+              <span className="font-mono-stat text-cash-300">{it.pts}</span>
             </li>
           ))}
         </ul>
       )}
       <div className="border-t border-white/10 mt-2 pt-1 flex justify-between text-xs font-bold">
-        <span className="text-slate-200">Total</span>
-        <span className="font-mono-stat text-yellow-300">{meld.total}</span>
+        <span className="text-concrete-200">Total</span>
+        <span className="font-mono-stat text-gold-300">{meld.total}</span>
       </div>
     </div>
   );

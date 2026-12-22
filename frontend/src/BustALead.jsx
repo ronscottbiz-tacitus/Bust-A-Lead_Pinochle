@@ -3,7 +3,6 @@ import { useGame } from './hooks/useGame';
 import { Header, Table, HandTray, DealAnimation } from './components/Table';
 import { ActionBar } from './components/ActionBar';
 import {
-  ConfigScreen,
   SettlementModal,
   RulebookModal,
   StatsModal,
@@ -17,12 +16,12 @@ import {
   DedicationModal,
   LaydownVerdictModal,
 } from './components/Modals';
+import { ConfigScreen } from './components/StartScreen';
 import { legalPlays } from './game/trick';
 import { TABLE_BG_IMG } from './game/constants';
 import {
   CutsceneOverlay,
   TauntOverlay,
-  TitleVideo,
 } from './components/CutsceneOverlay';
 import { Zap } from 'lucide-react';
 import { TutorialOverlay, RenegeNotice } from './components/Tutorial';
@@ -111,10 +110,9 @@ export default function BustALead() {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 42%, rgba(4,8,11,0.42) 0%, rgba(4,8,11,0.62) 62%, rgba(4,8,11,0.82) 100%)',
+            'radial-gradient(ellipse at 50% 42%, rgba(19,16,13,0.2) 0%, rgba(19,16,13,0.42) 62%, rgba(19,16,13,0.72) 100%)',
         }}
       />
-      {s.phase === 'config' && <TitleVideo />}
       {s.phase !== 'config' && (
         <>
           <Header
@@ -164,7 +162,7 @@ export default function BustALead() {
         <button
           data-testid="call-renege-btn"
           onClick={() => setShowAudit(true)}
-          className="renege-fab fixed bottom-[calc(40%+4rem)] right-2 md:bottom-6 md:right-6 z-[70] px-3 py-2 md:px-5 md:py-3 text-xs md:text-base rounded-2xl bg-rose-600 hover:bg-rose-500 border-2 border-rose-300/50 text-white font-display font-black tracking-wide flex items-center gap-2 shadow-[0_6px_0_rgba(0,0,0,0.5)] active:scale-95 animate-pulse"
+          className="renege-fab fixed bottom-[calc(40%+4rem)] right-2 md:bottom-6 md:right-6 z-[70] px-3 py-2 md:px-5 md:py-3 text-xs md:text-base rounded-2xl bg-brick-600 hover:bg-brick-500 border-2 border-brick-300/50 text-white font-display font-black flex items-center gap-2 active:scale-95 animate-pulse"
         >
           <Zap size={18} /> CALL RENEGE!
         </button>

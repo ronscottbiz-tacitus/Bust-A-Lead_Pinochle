@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cutthroat Pinochle Rules (3 Players, Prison Style) | Bus' A Lead</title>
 <meta name="description" content="Full rules for 3-handed cutthroat pinochle as it's played behind the wall in California: the 80-card deck, bidding, the kitty, meld, books, and how a hand gets set." />
-<link rel="canonical" href="https://pinochle.get2.one/rules" />
-<meta name="theme-color" content="#04080b" />
+<link rel="canonical" href="https://bustalead.com/rules" />
+<meta name="theme-color" content="#13100d" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Cutthroat Pinochle Rules: How to Play California Prison-Style" />
 <meta property="og:description" content="The 80-card, 3-player rule set from behind the wall, plus a free place to practice it." />
-<meta property="og:url" content="https://pinochle.get2.one/rules" />
-<meta property="og:image" content="https://pinochle.get2.one/assets/splash_busalead.png" />
+<meta property="og:url" content="https://bustalead.com/rules" />
+<meta property="og:image" content="https://bustalead.com/assets/images/share-card.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Cutthroat Pinochle Rules: How to Play California Prison-Style","author":{"@type":"Person","name":"Ron Scott"},"publisher":{"@type":"Organization","name":"Get2","url":"https://get2.one"},"mainEntityOfPage":"https://pinochle.get2.one/rules","image":"https://pinochle.get2.one/assets/splash_busalead.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"Cutthroat Pinochle Rules: How to Play California Prison-Style","author":{"@type":"Person","name":"Ron Scott"},"publisher":{"@type":"Organization","name":"Get2","url":"https://get2.one"},"mainEntityOfPage":"https://bustalead.com/rules","image":"https://bustalead.com/assets/images/share-card.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -29,44 +29,48 @@
 ]}
 </script>
 <style>
-:root{--felt-0:#04080b;--felt-1:#081118;--felt-2:#0f1e29;--gold:#ffc700;--cyan:#00f0ff;--text:#e2e8f0;--muted:#94a3b8;--line:rgba(255,255,255,.08)}
+:root{--ground:#13100d;--slab:#1e1a16;--slab-lit:#2c2722;--edge:#423b33;--text:#ebe3d3;--soft:#bdb09a;--white:#f6f0e4;--gold:#f3ca6e;--gold-solid:#e5a02f;--gold-lit:#eeb748;--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--felt-0);background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:4px 4px;color:var(--text);font:17px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:rgba(4,8,11,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-header.top img{height:32px;width:auto;display:block}
-.btn{display:inline-block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#000;background:var(--gold);padding:10px 16px;border-radius:10px}
-main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
-h1,h2{font-family:'Unbounded',sans-serif;line-height:1.15;color:#fff}
-h1{font-size:clamp(30px,6vw,46px);font-weight:900;margin:0 0 18px}
-h1 span{color:var(--gold)}
-h2{font-size:22px;font-weight:700;margin:48px 0 12px;color:var(--gold)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);font:18px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--ground);border-bottom:1px solid var(--edge)}
+header.top a:first-child{display:flex;align-items:center;min-height:44px}
+header.top img{height:28px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;text-decoration:none;color:var(--ground);background:var(--gold-solid);padding:0 18px;border-radius:8px}
+.btn:hover{background:var(--gold-lit)}
+.yard{height:clamp(190px,34vw,460px);background:linear-gradient(180deg,transparent 60%,var(--ground)),url(/assets/images/title_splash.webp) 50% 62%/cover}
+@media(max-width:700px){.yard{height:230px;background-size:cover,auto 155%;background-position:0 0,50% 92%}}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+h1,h2{text-wrap:balance;font-family:var(--display);line-height:1.02;color:var(--white);overflow-wrap:break-word}
+h1{font-size:clamp(42px,8vw,68px);font-weight:800;margin:0 0 20px}
+h2{font-size:32px;font-weight:800;margin:56px 0 12px}
 p{margin:0 0 14px}
-blockquote{margin:26px 0;padding:18px 20px;background:var(--felt-2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
-blockquote p{margin:0 0 8px;font-size:18px}
-blockquote cite{font-style:normal;color:var(--muted);font-size:14px}
-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-td.n{font-family:'JetBrains Mono',monospace;color:var(--gold);text-align:right;white-space:nowrap}
-.ref td:first-child{color:var(--muted);width:34%}
+blockquote{margin:32px 0;padding:24px;background:var(--slab);border:1px solid var(--edge);border-radius:10px}
+blockquote p{margin:0 0 10px;font-size:20px;line-height:1.55;color:var(--white)}
+blockquote cite{font-style:normal;color:var(--soft);font-size:16px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:17px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold);text-align:right;white-space:nowrap}
+.ref td:first-child{color:var(--soft);width:34%}
 ul,ol{padding-left:22px;margin:0 0 14px}
 li{margin:0 0 8px}
-.cta{margin:56px 0 0;padding:28px 24px;border:1px solid rgba(255,199,0,.35);border-radius:16px;background:linear-gradient(180deg,var(--felt-2),var(--felt-1))}
+.cta{margin:64px 0 0;padding:28px 24px;border-radius:10px;background:var(--slab-lit)}
 .cta h2{margin-top:0}
-.faq h3{font-size:17px;margin:22px 0 6px;color:#fff}
-footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:14px}
+.faq h3{font-size:19px;margin:24px 0 6px;color:var(--white)}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--soft);font-size:16px}
 </style>
 </head>
 <body>
 <header class="top">
-  <a href="https://get2.one" aria-label="Get2 home"><img src="/assets/get2-logo_bal_blk.png" alt="Get2" /></a>
+  <a href="/" aria-label="Bus' A Lead, play the game"><img src="/assets/logo-bus-a-lead.webp" alt="Bus' A Lead" width="845" height="166" /></a>
   <a class="btn" href="/">Play free</a>
 </header>
+<div class="yard" role="img" aria-label="Baby Boy, G2 and Scrap at a concrete table in the yard"></div>
 <main>
-<p class="kicker">Bus' A Lead · Rules</p>
 <h1>Cutthroat Pinochle Rules <span>(California Prison Style)</span></h1>
 
 <p>Cutthroat pinochle is pinochle with three players and no partners. Every hand, one player wins the bid and the other two team up to set them. This page covers the version played in California prisons, sometimes called "behind the wall" rules: an 80-card deck, a 5-card kitty, and money on every hand.</p>
@@ -171,7 +175,7 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
 <h2>Practice for free</h2>
 <p>Bus' A Lead deals you in against DooLow and PapaCap using these exact rules. It's free with no signup, and there are three levels:</p>
 <ul>
-<li><strong>New Booty</strong>, for learning</li>
+<li><strong>New Fish</strong>, for learning</li>
 <li><strong>Inmate</strong>, with full strategy</li>
 <li><strong>Convict</strong>, with no legal-move hints. You can renege, but the table will probably catch you.</li>
 </ul>
