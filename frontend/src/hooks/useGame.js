@@ -6,6 +6,7 @@ import { evaluateBid, chooseTrump, chooseDiscards, shouldGoDouble, laydownChalle
 import { saveTarget } from '../game/scoring';
 import { SoundEngine } from '../audio/sfx';
 import { createCutsceneManager, charOfClip, ROTATION_POOLS } from '../game/cutsceneManager';
+import { trackGameStarted, trackHandFinished, trackGameFinished } from '../analytics';
 import { getChar, buildSeatChars } from '../config/characters';
 
 // Convict-tuning renege probabilities per play (settings.convictRenege).
@@ -270,6 +271,8 @@ export function useGame() {
   // Settlement transition: trigger an event cutscene WITH its accompanying SFX cue.
   useEffect(() => {
     if (state.phase === 'settlement' && prevPhase.current !== 'settlement') {
+      trackHandFinished(state);
+      if (state.gameOver) trackGameFinished(state, { won: humanWonMatch(state) });
       const cs = settlementCutscene(state);
       const snd = soundRef.current;
       if (cs) {
@@ -484,6 +487,8 @@ export function useGame() {
       snd.ensure();
     }
     if (action.type === 'RESET_TABLE') mgrRef.current.reset();
+    if (action.type === 'START_ROUND') trackGameStarted(state, { from: 'start_screen' });
+    else if (action.type === 'RESET_TABLE') trackGameStarted(state, { from: 'redeal' });
     if (action.type === 'PLACE_BID') snd.chip();
     else if (action.type === 'PLAY_CARD') snd.play();
     else if (action.type === 'DECLARE_TRUMP') snd.trump();
