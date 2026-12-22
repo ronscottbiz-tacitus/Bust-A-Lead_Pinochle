@@ -2,15 +2,15 @@
 // Browsers keep saves per address, so the old site has to read its own save and hand it over
 // in the link. It travels after the "#", which browsers never send to a server.
 //
-// To make the switch: set MOVE_IS_LIVE to true and deploy. Leave the old address attached to
-// the same Vercel project with no redirect on its home page, or it can't read the saves.
+// Live since Dec 21, 2026. Leave the old address attached to the same Vercel project with no
+// redirect on its home page, or it can't read the saves. vercel.json forwards only /rules.
 import { CHARACTERS, PLAYER_PICKS } from '../config/characters';
 import { SEATS } from './constants';
 import { loadSave, saveGame } from './storage';
 
 export const OLD_HOST = 'pinochle.get2.one';
 export const NEW_ORIGIN = 'https://bustalead.com';
-export const MOVE_IS_LIVE = false;
+export const MOVE_IS_LIVE = true;
 const SENT_KEY = 'bust-a-lead-moved';
 const HASH = '#save=';
 

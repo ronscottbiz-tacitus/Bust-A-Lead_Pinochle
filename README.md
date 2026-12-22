@@ -1,6 +1,6 @@
 # Bus' A Lead: Cutthroat Pinochle
 
-Moving to **[bustalead.com](https://bustalead.com)**. Live at **[pinochle.get2.one](https://pinochle.get2.one)** · Rules at **[pinochle.get2.one/rules](https://pinochle.get2.one/rules)**
+Live at **[bustalead.com](https://bustalead.com)** · Rules at **[bustalead.com/rules](https://bustalead.com/rules)**
 
 A web version of California prison-style cutthroat pinochle ("Behind the Wall" rules): 3 players, an 80-card deck, a 5-card kitty, and money on every hand. You play as G2 against two AI opponents, with character-driven cutscenes instead of a plain card-game UI.
 
@@ -20,8 +20,8 @@ The game renders in the browser, so pages meant for Google and AI search are pla
 - `public/rules/index.html` → `/rules`
 - `public/sitemap.xml` and `public/robots.txt`. Add every new static page to the sitemap.
 
-## Moving to bustalead.com
-Saves live in each player's browser, tied to the address. `frontend/src/game/moveSave.js` carries them over: once `MOVE_IS_LIVE` is `true`, pinochle.get2.one sends each visitor to bustalead.com with their bankrolls and stats, once. A player who already has a game there is asked which one to keep.
+## Moved from pinochle.get2.one
+Saves live in each player's browser, tied to the address. `frontend/src/game/moveSave.js` carries them over (switched on by `MOVE_IS_LIVE`): pinochle.get2.one sends each visitor to bustalead.com with their bankrolls and stats, once. A player who already has a game there is asked which one to keep.
 
 Keep pinochle.get2.one attached to the Vercel project, and don't add a redirect for its home page. A server redirect runs before the browser can read the save.
 
