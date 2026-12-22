@@ -25,6 +25,12 @@ Saves live in each player's browser, tied to the address. `frontend/src/game/mov
 
 Keep pinochle.get2.one attached to the Vercel project, and don't add a redirect for its home page. A server redirect runs before the browser can read the save.
 
+## Analytics
+- **PostHog**: the shared Get2 project, with `app: bust-a-lead-pinochle` on every event. Setup and events are in `frontend/src/analytics.js`; the static `/rules` page uses `frontend/public/rules/analytics.js`. Only the live site sends: localhost and `vercel.app` previews don't.
+- **Vercel Web Analytics**: page views, in the Vercel project's Analytics tab.
+
+Events: `game_started`, `hand_finished`, `game_finished`, plus page views.
+
 ## Run locally
 ```bash
 cd frontend
